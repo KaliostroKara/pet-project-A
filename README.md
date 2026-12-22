@@ -3,7 +3,7 @@
 A satirical club casino for a closed group of friends. Chips are virtual and worth nothing.
 The contract is [SPEC.md](SPEC.md), the workflow is [START_HERE.md](START_HERE.md), progress is in [docs/milestones](docs/milestones).
 
-Delivered so far: **M1 Foundation** (accounts, consents, approval, daily floor, lobby, Users and Test accounts). There are no games yet.
+Delivered: the Club release, milestones **M1 to M6** (accounts and approval, roulette, slots, cashier, admin panel, closed release). There is no wallet or Devnet code. Before inviting anyone, finish the open items in [docs/milestones/M6.md](docs/milestones/M6.md).
 
 ## Local setup
 
@@ -38,7 +38,11 @@ npm test                      # unit tests, no network
 npm run test:int              # integration tests against the installation in .env.local
                               # the weather tests need WEATHER_API_URL in supabase/functions/.env (see .env.example) and port 18080
 npm run assets                # PNG files in assets-src/ to WebP in public/assets/
+npm run gen:phrases           # seed/mascot_phrases.json to a SQL migration
+npm run sim:slots             # exact slot totals, writes docs/rtp-report.md
+npm run sim:roulette
 npm run build
+npm run check:release         # after build: no secrets, no wallet code, no value left to fill in
 ```
 
 ### Integration tests
@@ -73,9 +77,31 @@ Not provisioned yet. When a project exists:
 
 1. Create it in an **EU region** (for example Frankfurt) and write the region into `SUPABASE_REGION` in `src/content/site.ts`. Fill `CONTACT_EMAIL` there too.
 2. Authentication → turn **email confirmation off**, set the minimum password length to 8. An admin approves people separately. A submitted address alone does not prove who someone is.
-3. `npx supabase link --project-ref <ref>`, then `npx supabase db push` and `npx supabase functions deploy admin-users`. The CLI reads `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD` from the shell.
+3. `npx supabase link --project-ref <ref>`, then `npx supabase db push` and `npx supabase functions deploy play`, `admin-users` and `weather` (one command each). The CLI reads `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD` from the shell.
 4. `npx supabase secrets set ALLOWED_ORIGINS=https://<site>`.
 5. Replace `<PROJECT_REF>` in `vercel.json` and set the two `VITE_` variables in Vercel.
 6. Run Security Advisor and fix every error.
+7. `npm run build && npm run check:release` must report 0 problems. Do not set `WEATHER_API_URL` on a hosted project.
 
 Never put a secret key into a `VITE_` variable: Vite copies those into the public bundle.
+
+## Operations
+
+**Backup.** Needs `pg_dump` 17 and the direct database URL. The file holds personal data: keep it private and delete it on the schedule of the privacy policy.
+
+```sh
+pg_dump "$SUPABASE_DB_URL" -Fc -n public -n private -n auth -f patrioty.dump
+```
+
+**Restore.** Restore into a new, empty project first, never over the live one. A restore as `postgres` reports ownership errors for the platform's own `auth` objects. Then compare the row counts and open «Адмінка → Звірка» there: it must be empty.
+
+**If something breaks**
+
+| Sign | What to do |
+|---|---|
+| «Відповідь не надійшла» after a spin or a debit | The player taps «Перевірити ще раз» or reloads. The server decides once whether the action happened. Never compensate by hand before that |
+| «Завершити видалення» on a user card | Auth did not answer during a deletion. Press it again. The profile stays closed until then |
+| «Звірка» shows a row | Stop play for that account («Заблокувати»), keep the data, look at «Рух фішок». Do not edit balances in SQL |
+| Sign-up fails for a minute after a database restart | Auth still holds closed connections. Repeat, or restart the project |
+| The weather widget says that there is no data | The provider is down or the hourly budget is used up. Nothing else is affected |
+| A bad release | Redeploy the previous build in Vercel. Migrations only go forward: fix them with a new one |

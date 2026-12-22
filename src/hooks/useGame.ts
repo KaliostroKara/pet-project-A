@@ -57,7 +57,8 @@ export function useGame(me: Me, liveBalance: number) {
   return {
     phase: command.phase, error, start, check, finish,
     balance: held ?? liveBalance,
-    playing: held !== null,
+    // An unanswered round is not shown as still turning.
+    playing: held !== null && command.phase !== 'unknown',
     locked: held !== null || command.phase !== 'idle',
   };
 }
