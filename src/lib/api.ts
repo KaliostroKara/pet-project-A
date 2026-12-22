@@ -1,5 +1,6 @@
 import { FunctionsHttpError } from '@supabase/supabase-js';
 import * as z from 'zod';
+import type { RouletteBet, RouletteForce, RouletteOutcome } from '../../supabase/functions/_shared/engine/index.ts';
 import { uk } from '../content/uk.ts';
 import { supabase } from './supabase.ts';
 
@@ -38,13 +39,55 @@ export function toApiError(status: number, message: string, sqlState?: string): 
   return new ApiError('internal');
 }
 
-async function rpc<T>(schema: z.ZodType<T>, name: string, args: object = {}, columns?: string): Promise<T> {
-  const call = supabase.rpc(name, args);
-  const { data, error, status } = await (columns ? call.select(columns) : call);
-  if (error) throw toApiError(status, error.message, error.code);
+/** A request without an answer for this long counts as a lost connection. */
+const TIMEOUT_MS = 15_000;
+
+async function inTime<T>(request: PromiseLike<T>): Promise<T> {
+  let timer = 0;
+  const timeout = new Promise<never>((_resolve, reject) => {
+    timer = window.setTimeout(() => reject(new ApiError('network')), TIMEOUT_MS);
+  });
+  try {
+    return await Promise.race([request, timeout]);
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+function parse<T>(schema: z.ZodType<T>, data: unknown): T {
   const parsed = schema.safeParse(data);
   if (!parsed.success) throw new ApiError('internal');
   return parsed.data;
+}
+
+type Reply = { data: unknown; error: { message: string; code?: string } | null; status: number };
+
+async function read<T>(schema: z.ZodType<T>, request: PromiseLike<Reply>): Promise<T> {
+  const { data, error, status } = await inTime(request);
+  if (error) throw toApiError(status, error.message, error.code);
+  return parse(schema, data);
+}
+
+function rpc<T>(schema: z.ZodType<T>, name: string, args: object = {}, columns?: string): Promise<T> {
+  const call = supabase.rpc(name, args);
+  return read(schema, columns ? call.select(columns) : call);
+}
+
+/** Edge Function codes that have another name in the RPC contract. */
+const functionCodes: Record<string, ErrorCode> = {
+  invalid_request: 'invalid_input',
+  force_not_allowed: 'not_test_account',
+};
+
+async function invoke<T>(schema: z.ZodType<T>, name: string, body: object): Promise<T> {
+  const { data, error } = await inTime(supabase.functions.invoke<unknown>(name, { body }));
+  if (error instanceof FunctionsHttpError) {
+    const response = error.context as Response;
+    const code = z.object({ error: z.string() }).safeParse(await response.json().catch(() => null)).data?.error ?? '';
+    throw toApiError(response.status, functionCodes[code] ?? code);
+  }
+  if (error) throw new ApiError('network');
+  return parse(schema, data);
 }
 
 const Whole = z.union([z.int(), z.string().regex(/^-?\d+$/)]);
@@ -108,6 +151,47 @@ const Receipt = z.object({ action: z.string(), result: z.record(z.string(), z.un
 export type Receipt = z.infer<typeof Receipt>;
 export type ReceiptKind = 'club' | 'game';
 
+const RouletteOutcomeShape = z.looseObject({
+  number: z.int().min(0).max(36),
+  color: z.enum(['green', 'red', 'black']),
+  bets: z.array(z.looseObject({ type: z.string(), amount: z.int(), won: z.boolean(), payout: z.int() })),
+  totalBet: z.int(),
+  totalPayout: z.int(),
+});
+const asRoulette = RouletteOutcomeShape.transform((o) => o as unknown as RouletteOutcome);
+
+export type PlayRequest = { game: 'roulette'; bets: RouletteBet[]; force?: RouletteForce };
+
+const PlayResponse = z.object({
+  roundId: z.uuid(),
+  game: z.literal('roulette'),
+  outcome: asRoulette,
+  balanceBefore: z.int().nullable(),
+  balance: z.int(),
+  loseStreak: z.int(),
+  events: z.array(z.string()),
+  replayed: z.boolean(),
+});
+export type PlayResponse = z.infer<typeof PlayResponse>;
+
+const Round = z.object({
+  id: z.uuid(), game: z.enum(['slots', 'roulette']), bet: z.int(), payout: z.int(),
+  outcome: z.record(z.string(), z.unknown()), created_at: z.string(),
+});
+export type Round = z.infer<typeof Round>;
+
+const LedgerEntry = z.object({
+  id: z.int(),
+  type: z.enum(['bet', 'win', 'daily_bonus', 'admin_credit', 'admin_debit', 'deposit', 'withdraw', 'admin_reset', 'season_reset']),
+  amount: z.int(), balance_after: z.int(), created_at: z.string(),
+});
+export type LedgerEntry = z.infer<typeof LedgerEntry>;
+
+const Phrase = z.object({
+  id: z.uuid(), source_no: z.int().nullable(), mascot: z.enum(['taras', 'major']), situation: z.string(), text: z.string(),
+});
+export type Phrase = z.infer<typeof Phrase>;
+
 const TestCredentials = z.object({ userId: z.uuid(), email: z.string(), password: z.string() });
 export type TestCredentials = z.infer<typeof TestCredentials>;
 
@@ -143,18 +227,21 @@ export const api = {
       p_user: user, p_amount: amount, p_comment: comment, p_request_id: requestId,
     }),
 
-  async createTestUser(username: string): Promise<TestCredentials | 'username_taken'> {
-    const { data, error } = await supabase.functions.invoke('admin-users', {
-      body: { action: 'create_test_user', username },
-    });
-    if (error instanceof FunctionsHttpError) {
-      const response = error.context as Response;
-      const body: unknown = await response.json().catch(() => null);
-      const code = z.object({ error: z.string() }).safeParse(body).data?.error ?? '';
-      if (code === 'username_taken') return code;
-      throw toApiError(response.status, code === 'invalid_request' ? 'invalid_input' : code);
-    }
-    if (error) throw new ApiError('network');
-    return TestCredentials.parse(data);
+  play: (request: PlayRequest, requestId: string) => invoke(PlayResponse, 'play', { ...request, requestId }),
+  /** Newest rounds of this user. Admins can read every row, so the owner is always named. */
+  getRounds: (userId: string, limit: number, game?: Round['game']) => {
+    const rows = supabase.from('game_rounds').select('id,game,bet,payout,outcome,created_at').eq('user_id', userId);
+    return read(z.array(Round), (game ? rows.eq('game', game) : rows).order('created_at', { ascending: false }).limit(limit));
   },
+  getLedger: (userId: string, limit: number) =>
+    read(z.array(LedgerEntry), supabase.from('ledger').select('id,type,amount,balance_after,created_at')
+      .eq('user_id', userId).order('id', { ascending: false }).limit(limit)),
+  getPhrases: () =>
+    read(z.array(Phrase), supabase.from('mascot_phrases').select('id,source_no,mascot,situation,text').eq('active', true)),
+
+  createTestUser: (username: string) =>
+    invoke(TestCredentials, 'admin-users', { action: 'create_test_user', username }),
 };
+
+/** Outcome of a stored roulette round, or null when the row holds something else. */
+export const readRoulette = (outcome: unknown): RouletteOutcome | null => asRoulette.safeParse(outcome).data ?? null;

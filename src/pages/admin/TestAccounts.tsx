@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Button, Card, ErrorNote, Field } from '../../components/ui/index.tsx';
 import { uk } from '../../content/uk.ts';
 import { keys, useMe } from '../../hooks/queries.ts';
-import { api, ApiError, errorText } from '../../lib/api.ts';
+import { api, ApiError } from '../../lib/api.ts';
 import { UserList } from './Users.tsx';
 
 const suggestUsername = () => `test_${crypto.randomUUID().slice(0, 6)}`;
@@ -31,18 +31,12 @@ export function TestAccounts() {
   const [username, setUsername] = useState(suggestUsername);
 
   const create = useMutation({
-    mutationFn: async () => {
-      const result = await api.createTestUser(username.trim());
-      if (result === 'username_taken') throw new Error(uk.auth.usernameTaken);
-      return result;
-    },
+    mutationFn: () => api.createTestUser(username.trim()),
     onSuccess: () => setUsername(suggestUsername()),
     onSettled: () => me && queryClient.invalidateQueries({ queryKey: keys.adminUsers(me.id) }),
   });
 
-  const failure = create.error instanceof ApiError
-    ? create.error.outcomeUnknown ? uk.admin.createUnknown : errorText(create.error)
-    : create.error?.message;
+  const failure = create.error instanceof ApiError && create.error.outcomeUnknown ? uk.admin.createUnknown : create.error;
 
   return (
     <>
