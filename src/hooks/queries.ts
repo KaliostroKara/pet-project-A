@@ -7,6 +7,9 @@ export const keys = {
   me: (userId: string) => [userId, 'me'] as const,
   startup: (userId: string) => [userId, 'startup'] as const,
   leaderboard: (userId: string) => [userId, 'leaderboard'] as const,
+  rounds: (userId: string) => [userId, 'rounds'] as const,
+  ledger: (userId: string) => [userId, 'ledger'] as const,
+  phrases: (userId: string) => [userId, 'phrases'] as const,
   adminUsers: (userId: string) => [userId, 'admin-users'] as const,
   publicConfig: ['public-config'] as const,
 };

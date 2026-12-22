@@ -1,6 +1,8 @@
 /** Every UI string. Keys of the first block are fixed by SPEC 8.5. */
 export const uk = {
   casinoName: 'Патріоти',
+  rouletteName: 'Рулетка майора Бусенка',
+  spin: 'Крутити',
   deposit: 'Поповнити',
   withdraw: 'Вивести на ЗСУ',
   leaderboard: 'Рейтинг донорів',
@@ -74,9 +76,72 @@ export const uk = {
     empty: 'У рейтингу поки нікого немає',
     bonusToast: 'Щоденний бонус: +{amount}',
     bonusFailed: 'Не вдалося отримати щоденний бонус.',
+    games: 'Ігри',
     recoveredApplied: 'Попередню дію виконано',
-    recoveredNotApplied: 'Дію не виконано',
   },
+
+  /** Shared by every action whose answer may be lost. */
+  command: {
+    checking: 'Перевіряємо результат',
+    unknown: 'Відповідь не надійшла. Нова дія недоступна, доки результат не відомий.',
+    checkAgain: 'Перевірити ще раз',
+    notApplied: 'Дію не виконано',
+    history: 'Історія',
+  },
+
+  game: {
+    stake: 'Ставка',
+    payout: 'Виплата',
+    result: 'Підсумок',
+    unit: 'Клубні фішки',
+    saved: 'Збережений результат',
+    last: 'Останній раунд',
+    spinning: 'Крутимо…',
+    scenario: 'Тестовий сценарій',
+    noScenario: 'без сценарію',
+  },
+
+  roulette: {
+    chip: 'Фішка',
+    table: 'Ігровий стіл',
+    tableHint: 'Торкніться поля, лінії або кута. Стіл гортається вбік.',
+    undo: 'Скасувати останню',
+    clear: 'Очистити',
+    total: 'Разом',
+    entries: 'Ставок: {count} з {max}',
+    lastNumbers: 'Останні числа',
+    noNumbers: 'Ще не було жодного раунду',
+    red: 'червоне',
+    black: 'чорне',
+    green: 'зеро',
+    bets: {
+      straight: 'Число {n}', split: 'Спліт {n}', street: 'Стріт {n}', corner: 'Кут {n}', line: 'Лінія {n}',
+      dozen: 'Дюжина {n}', column: 'Колонка {n}',
+      red: 'Червоне', black: 'Чорне', even: 'Парне', odd: 'Непарне', low: '1–18', high: '19–36',
+    },
+    placed: '{bet}: {amount}',
+    columnShort: '2 до 1',
+    scenarios: { zero: 'зеро', win: 'є виплата', loss: 'без виплати', number: 'конкретне число' },
+    number: 'Число від 0 до 36',
+  },
+
+  history: {
+    title: 'Історія',
+    rounds: 'Мої раунди',
+    ledger: 'Рух фішок',
+    more: 'Показати ще',
+    noRounds: 'Раундів ще не було',
+    noLedger: 'Записів ще немає',
+    balanceAfter: 'Залишок: {amount}',
+    forced: 'тестовий сценарій',
+    types: {
+      bet: 'Ставка', win: 'Виплата', daily_bonus: 'Щоденний бонус', admin_credit: 'Нараховано адміном',
+      admin_debit: 'Списано адміном', deposit: 'Поповнення', withdraw: 'Вивід на ЗСУ (жарт)',
+      admin_reset: 'Скидання балансу', season_reset: 'Новий сезон',
+    },
+  },
+
+  mascots: { taras: 'Тарас', major: 'Майор Бусенко' },
 
   admin: {
     title: 'Адмінка',
@@ -103,10 +168,7 @@ export const uk = {
     comment: 'Коментар',
     commentHint: 'Обов’язковий, до 500 символів',
     apply: 'Застосувати',
-    checking: 'Перевіряємо результат',
-    checkAgain: 'Перевірити ще раз',
     applied: 'Баланс змінено',
-    notApplied: 'Дію не виконано',
     createTest: 'Створити тестовий акаунт',
     createdTitle: 'Акаунт створено. Пароль показано один раз',
     createUnknown: 'Результат невідомий. Перевірте список: якщо акаунт є, його пароль втрачено.',
@@ -127,6 +189,8 @@ export const uk = {
     not_test_account: 'Це не тестовий акаунт',
     request_conflict: 'Ця дія вже була надіслана з іншими даними',
     erasure_pending: 'Акаунт видаляється',
+    username_taken: 'Це ім’я вже зайняте',
+    force_failed: 'Сценарій неможливий для цих ставок',
     internal: 'Щось пішло не так. Спробуйте ще раз.',
   },
 } as const;

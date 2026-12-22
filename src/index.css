@@ -17,6 +17,8 @@
   --color-muted: #b8aa94;
   --color-gold: #e3b94f;
   --color-alarm: #ff8f7a;
+  --color-rouge: #a3211a;
+  --color-felt: #1d5c38;
   --font-heading: 'Oswald', 'Arial Narrow', sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
 }

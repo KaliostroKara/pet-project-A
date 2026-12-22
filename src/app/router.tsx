@@ -5,10 +5,12 @@ import { AdminLayout } from '../pages/admin/AdminLayout.tsx';
 import { TestAccounts } from '../pages/admin/TestAccounts.tsx';
 import { Users } from '../pages/admin/Users.tsx';
 import { Blocked, Pending } from '../pages/GateScreens.tsx';
+import { History } from '../pages/History.tsx';
 import { LegalPage } from '../pages/LegalPage.tsx';
 import { Lobby } from '../pages/Lobby.tsx';
 import { Login } from '../pages/Login.tsx';
 import { Register } from '../pages/Register.tsx';
+import { Roulette } from '../pages/roulette/Roulette.tsx';
 import { AdminOnly, AnonOnly, ApprovedOnly, GateScreen } from './guards.tsx';
 
 export const routes: RouteObject[] = [
@@ -32,6 +34,8 @@ export const routes: RouteObject[] = [
         element: <ApprovedOnly />,
         children: [
           { path: '/', element: <Lobby /> },
+          { path: '/roulette', element: <Roulette /> },
+          { path: '/history', element: <History /> },
           {
             path: '/admin',
             element: <AdminOnly />,

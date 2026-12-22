@@ -4,20 +4,21 @@ import { useToast } from '../components/ui/Toast.tsx';
 import { fill, uk } from '../content/uk.ts';
 import { api } from '../lib/api.ts';
 import { formatChips, kyivDate } from '../lib/format.ts';
-import { listPending, resolvePending, type Resolution } from '../lib/pending.ts';
+import { listPending, resolvePending, wasApplied } from '../lib/pending.ts';
 import { keys } from './queries.ts';
 
 interface Startup {
-  recovered: Resolution[];
+  /** For each recovered command, whether it took effect. */
+  recovered: boolean[];
   /** null when the claim response was lost but the server shows today's bonus as consumed. */
   credited: number | null;
 }
 
-async function recoverPending(userId: string): Promise<Resolution[]> {
-  const recovered: Resolution[] = [];
+async function recoverPending(userId: string): Promise<boolean[]> {
+  const recovered: boolean[] = [];
   for (const command of listPending(userId)) {
     try {
-      recovered.push(await resolvePending(userId, command));
+      recovered.push(wasApplied(await resolvePending(userId, command)));
     } catch {
       // Still unknown: the id stays stored and the next entry asks again.
     }
@@ -62,8 +63,8 @@ export function useStartup(userId: string) {
   const { data, error } = startup;
   useEffect(() => {
     if (!data) return;
-    data.recovered.forEach((r, i) =>
-      toast(r === 'applied' ? uk.lobby.recoveredApplied : uk.lobby.recoveredNotApplied, `recovered-${i}`));
+    data.recovered.forEach((applied, i) =>
+      toast(applied ? uk.lobby.recoveredApplied : uk.command.notApplied, `recovered-${i}`));
     if (data.credited) toast(fill(uk.lobby.bonusToast, { amount: formatChips(data.credited) }), 'bonus');
   }, [data, toast]);
 

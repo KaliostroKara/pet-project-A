@@ -1,4 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect } from 'react';
+import { Link } from 'react-router';
 import { Badge, Card, ErrorNote, Loading } from '../components/ui/index.tsx';
 import { uk } from '../content/uk.ts';
 import { keys, useMe } from '../hooks/queries.ts';
@@ -35,6 +37,12 @@ function TopFive({ me }: { me: Me }) {
 
 export function Lobby() {
   const { data: me } = useMe();
+  const queryClient = useQueryClient();
+  const userId = me?.id;
+  useEffect(() => {
+    // An admin may have edited the phrases since the last visit.
+    if (userId) void queryClient.invalidateQueries({ queryKey: keys.phrases(userId) });
+  }, [queryClient, userId]);
   if (!me || me.balance === null) return <Loading />;
 
   return (
@@ -64,6 +72,13 @@ export function Lobby() {
         )}
       </Card>
       <TopFive me={me} />
+      <nav aria-label={uk.lobby.games} className="flex flex-col gap-3 md:col-span-2">
+        <Link to="/roulette" className="flex min-h-24 items-center justify-between gap-4 rounded-lg border-2 border-flame bg-panel p-4 font-heading text-2xl font-bold uppercase hover:bg-flame hover:text-ink">
+          {uk.rouletteName}
+          <span aria-hidden className="text-4xl">🎡</span>
+        </Link>
+        <Link to="/history" className="inline-flex min-h-11 items-center self-start underline underline-offset-4">{uk.history.title}</Link>
+      </nav>
     </div>
   );
 }

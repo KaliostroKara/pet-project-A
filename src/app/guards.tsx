@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Navigate, Outlet } from 'react-router';
+import { MascotProvider } from '../components/mascot/MascotProvider.tsx';
 import { Button, ErrorNote, Loading } from '../components/ui/index.tsx';
 import { uk } from '../content/uk.ts';
 import { useMe } from '../hooks/queries.ts';
@@ -64,7 +65,7 @@ export function ApprovedOnly() {
     <WithMe>
       {(me) => {
         const gate = gateFor(me);
-        return gate ? <Navigate to={gate} replace /> : <Startup me={me}><Outlet /></Startup>;
+        return gate ? <Navigate to={gate} replace /> : <MascotProvider me={me}><Startup me={me}><Outlet /></Startup></MascotProvider>;
       }}
     </WithMe>
   );
