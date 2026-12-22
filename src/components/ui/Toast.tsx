@@ -36,14 +36,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext value={show}>
       {children}
-      <div role="status" className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex flex-col items-center gap-2 px-4">
+      <div role="status" className="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center gap-2 px-4">
         <AnimatePresence>
           {items.map((t) => (
             <motion.button
               key={t.key}
               type="button"
               onClick={() => dismiss(t.key)}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: -24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               className="pointer-events-auto min-h-11 max-w-md rounded-md border-2 border-ink bg-gold px-4 py-2 font-semibold text-ink shadow-lg"
