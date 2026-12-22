@@ -44,6 +44,7 @@ function Game({ me, liveBalance, config }: { me: Me; liveBalance: number; config
   const [forcedNumber, setForcedNumber] = useState('0');
   const [rotation, setRotation] = useState<number | null>(null);
   const [result, setResult] = useState<RouletteOutcome | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -87,6 +88,7 @@ function Game({ me, liveBalance, config }: { me: Me; liveBalance: number; config
 
   const spin = async () => {
     const force: RouletteForce | undefined = scenario === '' ? undefined : scenario === 'number' ? { number: forced } : scenario;
+    stage.current?.scrollIntoView({ block: 'start' });
     setResult(null);
     setScenario('');
     await show(await game.start({ game: 'roulette', bets, ...(force === undefined ? {} : { force }) }));
@@ -99,7 +101,7 @@ function Game({ me, liveBalance, config }: { me: Me; liveBalance: number; config
         <BalanceLine balance={balance} isTest={me.is_test} />
       </div>
 
-      <div className="grid items-center gap-4 md:grid-cols-2">
+      <div ref={stage} className="grid scroll-mt-4 items-center gap-4 md:grid-cols-2">
         <Wheel rotation={angle} durationMs={playing ? durationMs : 0} />
         <Card className="flex min-h-40 flex-col gap-3">
           <div role="status" className="flex flex-col gap-3">

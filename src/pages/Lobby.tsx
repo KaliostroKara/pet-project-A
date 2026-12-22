@@ -73,10 +73,12 @@ export function Lobby() {
       </Card>
       <TopFive me={me} />
       <nav aria-label={uk.lobby.games} className="flex flex-col gap-3 md:col-span-2">
-        <Link to="/roulette" className="flex min-h-24 items-center justify-between gap-4 rounded-lg border-2 border-flame bg-panel p-4 font-heading text-2xl font-bold uppercase hover:bg-flame hover:text-ink">
-          {uk.rouletteName}
-          <span aria-hidden className="text-4xl">🎡</span>
-        </Link>
+        {([['/slots', uk.slotsName, '🎰'], ['/roulette', uk.rouletteName, '🎡']] as const).map(([path, name, icon]) => (
+          <Link key={path} to={path} className="flex min-h-24 items-center justify-between gap-4 rounded-lg border-2 border-flame bg-panel p-4 font-heading text-2xl font-bold uppercase hover:bg-flame hover:text-ink">
+            {name}
+            <span aria-hidden className="text-4xl">{icon}</span>
+          </Link>
+        ))}
         <Link to="/history" className="inline-flex min-h-11 items-center self-start underline underline-offset-4">{uk.history.title}</Link>
       </nav>
     </div>

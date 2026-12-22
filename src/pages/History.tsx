@@ -4,7 +4,8 @@ import { RoundSummary } from '../components/RoundSummary.tsx';
 import { Button, Card, ErrorNote, Loading } from '../components/ui/index.tsx';
 import { fill, uk } from '../content/uk.ts';
 import { keys, useMe } from '../hooks/queries.ts';
-import { api, readRoulette, type LedgerEntry, type Me, type Round } from '../lib/api.ts';
+import { api, readRoulette, readSlots, type LedgerEntry, type Me, type Round } from '../lib/api.ts';
+import { SlotParts } from './slots/SlotParts.tsx';
 import { formatChips, formatSigned } from '../lib/format.ts';
 
 const PAGE = 20;
@@ -12,13 +13,15 @@ const when = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'short', timeStyle: '
 
 function RoundRow({ round }: { round: Round }) {
   const outcome = round.game === 'roulette' ? readRoulette(round.outcome) : null;
+  const slots = round.game === 'slots' ? readSlots(round.outcome) : null;
   return (
     <>
       <p className="flex flex-wrap justify-between gap-x-3">
-        <span className="font-semibold">{uk.rouletteName}{outcome && ` · ${outcome.number} ${uk.roulette[outcome.color]}`}</span>
+        <span className="font-semibold">{round.game === 'slots' ? uk.slotsName : uk.rouletteName}{outcome && ` · ${outcome.number} ${uk.roulette[outcome.color]}`}</span>
         <time dateTime={round.created_at} className="text-sm text-muted">{when.format(new Date(round.created_at))}</time>
       </p>
       {round.outcome.forced === true && <p className="text-sm text-flame">{uk.history.forced}</p>}
+      {slots && <SlotParts outcome={slots} />}
       <RoundSummary stake={round.bet} payout={round.payout} />
     </>
   );

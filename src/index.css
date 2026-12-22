@@ -19,6 +19,7 @@
   --color-alarm: #ff8f7a;
   --color-rouge: #a3211a;
   --color-felt: #1d5c38;
+  --color-lagoon: #0e4a55;
   --font-heading: 'Oswald', 'Arial Narrow', sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
 }
@@ -43,4 +44,36 @@
 /* Poster rays behind the page header. */
 .poster-rays {
   background: repeating-conic-gradient(from 0deg at 50% 130%, #ff900026 0deg 6deg, transparent 6deg 12deg);
+}
+
+/* A turning reel. The strip holds the same six symbols twice, so the loop has no seam. */
+.reel-strip {
+  animation: reel 0.45s linear infinite;
+}
+@keyframes reel {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.bus-drive {
+  animation: bus 1.4s ease-in-out both;
+}
+@keyframes bus {
+  from {
+    left: 100%;
+  }
+  to {
+    left: -30%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-strip,
+  .bus-drive {
+    animation: none;
+  }
 }

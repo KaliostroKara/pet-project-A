@@ -11,6 +11,7 @@ import { Lobby } from '../pages/Lobby.tsx';
 import { Login } from '../pages/Login.tsx';
 import { Register } from '../pages/Register.tsx';
 import { Roulette } from '../pages/roulette/Roulette.tsx';
+import { Slots } from '../pages/slots/Slots.tsx';
 import { AdminOnly, AnonOnly, ApprovedOnly, GateScreen } from './guards.tsx';
 
 export const routes: RouteObject[] = [
@@ -34,6 +35,7 @@ export const routes: RouteObject[] = [
         element: <ApprovedOnly />,
         children: [
           { path: '/', element: <Lobby /> },
+          { path: '/slots', element: <Slots /> },
           { path: '/roulette', element: <Roulette /> },
           { path: '/history', element: <History /> },
           {

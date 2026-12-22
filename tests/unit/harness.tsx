@@ -86,6 +86,7 @@ export const called = (name: string) => fake.calls.filter((c) => c.name === name
 
 export function open(path: string) {
   window.scrollTo = () => undefined;
+  Element.prototype.scrollIntoView = () => undefined;
   render(
     <QueryClientProvider client={queryClient}>
       <SessionProvider>
