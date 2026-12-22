@@ -190,7 +190,7 @@ describe('admin-users function', () => {
 
   it('validates the request', async () => {
     const t = await token(admin);
-    for (const body of [{}, create('x'), { ...create(newUsername()), extra: 1 }, { action: 'delete_user', userId: player.id, reason: 'test_cleanup' }]) {
+    for (const body of [{}, create('x'), { ...create(newUsername()), extra: 1 }, { action: 'delete_user', userId: player.id }]) {
       expect(await invoke(t, body), JSON.stringify(body)).toEqual({ status: 400, body: { error: 'invalid_request' } });
     }
     expect(await invoke(t, create(player.username))).toEqual({ status: 409, body: { error: 'username_taken' } });

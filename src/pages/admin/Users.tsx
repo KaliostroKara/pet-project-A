@@ -6,6 +6,7 @@ import { keys, useMe } from '../../hooks/queries.ts';
 import { api, type AdminUser } from '../../lib/api.ts';
 import { formatChips } from '../../lib/format.ts';
 import { AdjustBalance } from './AdjustBalance.tsx';
+import { DeleteUser, ResetPlayer } from './Destructive.tsx';
 
 type Status = AdminUser['status'];
 
@@ -24,7 +25,8 @@ const statusText: Record<Status, string> = {
 
 function UserCard({ user, actorId }: { user: AdminUser; actorId: string }) {
   const queryClient = useQueryClient();
-  const [adjusting, setAdjusting] = useState(false);
+  const [open, setOpen] = useState<'adjust' | 'reset' | 'remove' | null>(null);
+  const close = () => setOpen(null);
   const self = user.id === actorId;
 
   const change = useMutation({
@@ -37,6 +39,16 @@ function UserCard({ user, actorId }: { user: AdminUser; actorId: string }) {
   });
   const setStatus = (status: Status) => change.mutate(() => api.adminSetStatus(user.id, status));
 
+  if (user.erasure_state !== 'none') {
+    return (
+      <Card className="flex flex-col gap-3">
+        <h2 className="truncate text-lg normal-case">{user.username}</h2>
+        <p className="text-alarm">{uk.admin.erasing}</p>
+        <Button onClick={() => setOpen('remove')}>{uk.admin.finishRemoval}</Button>
+        {open === 'remove' && <DeleteUser actorId={actorId} user={user} onClose={close} />}
+      </Card>
+    );
+  }
   return (
     <Card className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -62,10 +74,14 @@ function UserCard({ user, actorId }: { user: AdminUser; actorId: string }) {
             )}
           </>
         )}
-        {!adjusting && <Button variant="secondary" onClick={() => setAdjusting(true)}>{uk.admin.adjust}</Button>}
+        {open !== 'adjust' && <Button variant="secondary" onClick={() => setOpen('adjust')}>{uk.admin.adjust}</Button>}
+        <Button variant="secondary" onClick={() => setOpen('reset')}>{uk.admin.reset}</Button>
+        {!self && <Button variant="secondary" onClick={() => setOpen('remove')}>{uk.admin.remove}</Button>}
       </div>
       {change.isError && <ErrorNote error={change.error} />}
-      {adjusting && <AdjustBalance actorId={actorId} user={user} onDone={() => setAdjusting(false)} />}
+      {open === 'adjust' && <AdjustBalance actorId={actorId} user={user} onDone={close} />}
+      {open === 'reset' && <ResetPlayer actorId={actorId} user={user} onClose={close} />}
+      {open === 'remove' && <DeleteUser actorId={actorId} user={user} onClose={close} />}
     </Card>
   );
 }

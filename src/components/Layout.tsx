@@ -5,7 +5,7 @@ import { useMe } from '../hooks/queries.ts';
 import { gateFor, isActiveAdmin } from '../lib/gate.ts';
 import { Button } from './ui/index.tsx';
 
-const sections = ['cashier', 'leaderboard', 'history', 'rules'] as const;
+const sections = [['cashier', '/cashier'], ['leaderboard', '/leaderboard'], ['hall', '/hall-of-fame'], ['history', '/history'], ['rules', '/rules']] as const;
 const footerLink = 'inline-flex min-h-11 items-center px-2 underline underline-offset-4 hover:text-flame';
 
 export function Layout() {
@@ -28,8 +28,8 @@ export function Layout() {
         </div>
         {me.data && gateFor(me.data) === null && (
           <nav aria-label={uk.nav.label} className="mx-auto flex max-w-4xl flex-wrap gap-x-4 px-4 pb-1">
-            {sections.map((name) => (
-              <NavLink key={name} to={`/${name}`} className={({ isActive }) => `inline-flex min-h-11 min-w-11 items-center font-heading ${isActive ? 'text-flame' : ''}`}>
+            {sections.map(([name, path]) => (
+              <NavLink key={name} to={path} className={({ isActive }) => `inline-flex min-h-11 min-w-11 items-center font-heading ${isActive ? 'text-flame' : ''}`}>
                 {uk.nav[name]}
               </NavLink>
             ))}

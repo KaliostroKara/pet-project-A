@@ -34,7 +34,7 @@ vi.mock('../../src/lib/supabase.ts', () => ({
     from(table: string) {
       const rows = () => ({ data: fake.tables[table] ?? [], error: null, status: 200 });
       const query = {
-        select: () => query, eq: () => query, order: () => query, limit: () => query,
+        select: () => query, eq: () => query, is: () => query, order: () => query, limit: () => query,
         then: (a: never, b: never) => Promise.resolve(rows()).then(a, b),
       };
       return query;

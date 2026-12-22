@@ -36,3 +36,15 @@ export function parseAmount(text: string): number | null {
   const n = parseSignedAmount(text.replace(/\s/g, ''));
   return n !== null && n > 0 ? n : null;
 }
+
+/** The instant at which a Kyiv calendar date begins, or null for an incomplete date. */
+export function kyivMidnight(date: string): Date | null {
+  if (!/^\d{4}-\d\d-\d\d$/.test(date)) return null;
+  // Kyiv is two or three hours ahead of UTC, so one of the two is midnight.
+  for (const offset of ['+03:00', '+02:00']) {
+    const at = new Date(`${date}T00:00:00${offset}`);
+    if (Number.isNaN(at.getTime())) return null;
+    if (kyivDate(at) === date && kyivDate(new Date(at.getTime() - 1)) !== date) return at;
+  }
+  return null;
+}

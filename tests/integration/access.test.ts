@@ -72,7 +72,7 @@ describe('direct table access', () => {
 
   it('hides protected rows from pending, blocked and stale-terms accounts', async () => {
     const seasons = () => other.client.from('seasons').select('id');
-    expect(await success<unknown[]>(seasons())).toHaveLength(1);
+    expect(await success<unknown[]>(seasons())).toEqual(await sql('select id from public.seasons'));
     for (const patch of ["status = 'pending'", "status = 'blocked'", "terms_version = '1.2'"]) {
       await sql(`update public.profiles set status = 'approved', terms_version = '1.3' where id = $1`, [other.id]);
       await sql(`update public.profiles set ${patch} where id = $1`, [other.id]);

@@ -207,9 +207,10 @@ const Round = z.object({
 });
 export type Round = z.infer<typeof Round>;
 
+const LedgerType = z.enum(['bet', 'win', 'daily_bonus', 'admin_credit', 'admin_debit', 'deposit', 'withdraw', 'admin_reset', 'season_reset']);
 const LedgerEntry = z.object({
   id: z.int(),
-  type: z.enum(['bet', 'win', 'daily_bonus', 'admin_credit', 'admin_debit', 'deposit', 'withdraw', 'admin_reset', 'season_reset']),
+  type: LedgerType,
   amount: z.int(), balance_after: z.int(), created_at: z.string(),
 });
 export type LedgerEntry = z.infer<typeof LedgerEntry>;
@@ -230,10 +231,47 @@ const Reading = z.object({ temperature: z.number(), code: z.int(), time: z.strin
 const Weather = z.object({ here: Reading, villa: Reading });
 export type Weather = z.infer<typeof Weather>;
 
+const HallSeason = z.object({
+  season_id: z.int(), name: z.string(), started_at: z.string(), ended_at: z.string(),
+  top: z.array(z.object({ rank: z.int(), username: z.string(), net: Whole, balance: z.int() })),
+});
+export type HallSeason = z.infer<typeof HallSeason>;
+const Season = z.object({ id: z.int(), name: z.string(), started_at: z.string() });
+
+/** The id is a decimal string, because it is also the paging cursor (SPEC 5.3). */
+const AdminLedgerRow = z.object({
+  id: z.string(), username: z.string(), type: LedgerType, amount: z.int(), balance_after: z.int(),
+  comment: z.string().nullable(), created_by_name: z.string().nullable(), created_at: z.string(),
+});
+export type AdminLedgerRow = z.infer<typeof AdminLedgerRow>;
+
+const GameStats = z.object({ rounds: z.int(), bet: Whole, payout: Whole, rtp: z.number().nullable(), ggr: Whole, avg_bet: z.number().nullable() });
+const Stats = z.object({
+  games: z.object({ slots: GameStats, roulette: GameStats }),
+  daily_active: z.array(z.object({ day: z.string(), players: z.int() })),
+  top_wins: z.array(z.object({ username: z.string(), game: z.enum(['slots', 'roulette']), bet: z.int(), payout: z.int(), net: z.int(), created_at: z.string() })),
+  slot_features: z.object({
+    bus: z.int(), blackout: z.int(), lend_lease: z.int(), envelopes: z.int(), freespins: z.int(), confiscated_rounds: z.int(), confiscated_amount: Whole,
+  }),
+  totals: z.object({ daily_bonus: Whole, admin_credit: Whole, admin_debit: Whole, deposit: Whole, withdraw: Whole }),
+});
+export type Stats = z.infer<typeof Stats>;
+
+const Discrepancy = z.object({ user_id: z.uuid(), username: z.string(), balance: Whole, ledger_sum: Whole, diff: Whole });
+
+const Config = z.object({
+  min_bet: z.int(), daily_floor: z.int(), cooldown_ms: z.int(), deposit_min: z.int(), deposit_max: z.int(),
+  roulette_max_bets: z.int(), satellite_goal: z.int(), terms_version: z.string(), terms_date: z.string(),
+});
+export type Config = z.infer<typeof Config>;
+
 const Phrase = z.object({
   id: z.uuid(), source_no: z.int().nullable(), mascot: z.enum(['taras', 'major']), situation: z.string(), text: z.string(),
 });
 export type Phrase = z.infer<typeof Phrase>;
+const AdminPhrase = Phrase.extend({ active: z.boolean() });
+export type AdminPhrase = z.infer<typeof AdminPhrase>;
+export type RemovalReason = 'test_cleanup' | 'erasure_request';
 
 const TestCredentials = z.object({ userId: z.uuid(), email: z.string(), password: z.string() });
 export type TestCredentials = z.infer<typeof TestCredentials>;
@@ -256,6 +294,8 @@ export const api = {
   getLeaderboard: (limit: number) =>
     rpc(z.array(LeaderRow), 'get_leaderboard', { p_limit: limit },
       'rank,username,net::text,rounds::text,balance,is_me'),
+  getHallOfFame: () => rpc(z.array(HallSeason), 'get_hall_of_fame'),
+  getSeason: async () => (await read(z.array(Season).length(1), supabase.from('seasons').select('id,name,started_at').is('ended_at', null)))[0]!,
   getSatellite: () => rpc(Satellite, 'get_satellite'),
   requestDeposit: (amount: number, requestId: string) =>
     rpc(nothing, 'request_deposit', { p_amount: amount, p_request_id: requestId }),
@@ -280,6 +320,24 @@ export const api = {
     rpc(z.object({ status: Deposit.shape.status }), 'admin_review_deposit', {
       p_id: id, p_approve: approve, p_request_id: requestId, p_comment: comment || null,
     }),
+  adminResetPlayer: (user: string, clearHistory: boolean, requestId: string) =>
+    rpc(z.object({ balance: z.int() }), 'admin_reset_player', { p_user: user, p_request_id: requestId, p_clear_history: clearHistory }),
+  adminNewSeason: (name: string, expected: number, requestId: string) =>
+    rpc(z.object({ players_reset: z.int() }), 'admin_new_season', { p_name: name, p_expected_season_id: expected, p_request_id: requestId }),
+  /** `before` is the last row of the previous page. */
+  adminLedger: (user: string | null, limit: number, before: AdminLedgerRow | null) =>
+    rpc(z.array(AdminLedgerRow), 'admin_ledger', {
+      p_user: user, p_limit: limit, p_before: before?.created_at ?? null, p_before_id: before?.id ?? null,
+    }),
+  adminStats: (from: Date, to: Date) => rpc(Stats, 'admin_stats', { p_from: from.toISOString(), p_to: to.toISOString() }),
+  adminReconcile: () => rpc(z.array(Discrepancy), 'admin_reconcile', {}, 'user_id,username,balance::text,ledger_sum::text,diff::text'),
+  adminGetConfig: () => rpc(Config, 'admin_get_config'),
+  adminUpdateConfig: (patch: Partial<Config>) => rpc(Config, 'admin_update_config', { p_patch: patch }),
+  /** Every phrase, also the inactive ones. The policy shows those to admins only. */
+  adminPhrases: () =>
+    read(z.array(AdminPhrase), supabase.from('mascot_phrases').select('id,source_no,mascot,situation,text,active').order('created_at')),
+  adminSavePhrase: (p: Omit<AdminPhrase, 'source_no'>) =>
+    rpc(nothing, 'admin_save_phrase', { p_id: p.id, p_mascot: p.mascot, p_situation: p.situation, p_text: p.text, p_active: p.active }),
 
   play: (request: PlayRequest, requestId: string) => invoke(PlayResponse, 'play', { ...request, requestId }),
   /** Newest rounds of this user. Admins can read every row, so the owner is always named. */
@@ -297,6 +355,8 @@ export const api = {
   getPhrases: () =>
     read(z.array(Phrase), supabase.from('mascot_phrases').select('id,source_no,mascot,situation,text').eq('active', true)),
 
+  deleteUser: (userId: string, reason: RemovalReason) =>
+    invoke(z.object({ deleted: z.literal(true) }), 'admin-users', { action: 'delete_user', userId, reason }),
   createTestUser: (username: string) =>
     invoke(TestCredentials, 'admin-users', { action: 'create_test_user', username }),
 };

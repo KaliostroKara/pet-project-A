@@ -3,10 +3,17 @@ import { Layout } from '../components/Layout.tsx';
 import { AcceptTerms } from '../pages/AcceptTerms.tsx';
 import { AdminLayout } from '../pages/admin/AdminLayout.tsx';
 import { Deposits } from '../pages/admin/Deposits.tsx';
+import { Config } from '../pages/admin/Config.tsx';
+import { Ledger } from '../pages/admin/Ledger.tsx';
+import { Phrases } from '../pages/admin/Phrases.tsx';
+import { Reconcile } from '../pages/admin/Reconcile.tsx';
+import { Seasons } from '../pages/admin/Seasons.tsx';
+import { Stats } from '../pages/admin/Stats.tsx';
 import { TestAccounts } from '../pages/admin/TestAccounts.tsx';
 import { Users } from '../pages/admin/Users.tsx';
 import { Cashier } from '../pages/Cashier.tsx';
 import { Blocked, Pending } from '../pages/GateScreens.tsx';
+import { HallOfFame } from '../pages/HallOfFame.tsx';
 import { History } from '../pages/History.tsx';
 import { Leaderboard } from '../pages/Leaderboard.tsx';
 import { LegalPage } from '../pages/LegalPage.tsx';
@@ -43,6 +50,7 @@ export const routes: RouteObject[] = [
           { path: '/roulette', element: <Roulette /> },
           { path: '/cashier', element: <Cashier /> },
           { path: '/leaderboard', element: <Leaderboard /> },
+          { path: '/hall-of-fame', element: <HallOfFame /> },
           { path: '/history', element: <History /> },
           { path: '/rules', element: <Rules /> },
           {
@@ -56,6 +64,12 @@ export const routes: RouteObject[] = [
                   { path: 'users', element: <Users /> },
                   { path: 'test-accounts', element: <TestAccounts /> },
                   { path: 'deposits', element: <Deposits /> },
+                  { path: 'ledger', element: <Ledger /> },
+                  { path: 'phrases', element: <Phrases /> },
+                  { path: 'stats', element: <Stats /> },
+                  { path: 'reconcile', element: <Reconcile /> },
+                  { path: 'seasons', element: <Seasons /> },
+                  { path: 'config', element: <Config /> },
                 ],
               },
             ],

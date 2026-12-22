@@ -28,7 +28,7 @@ function factsHold(phrase: Phrase, context: PhraseContext): boolean {
   return !original || rules.every((r) => !r.numbers.includes(phrase.source_no!) || r.holds(context));
 }
 
-const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!);
+export const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!);
 
 /** Remembers which phrases were shown, per mascot and situation. */
 export class PhrasePicker {
