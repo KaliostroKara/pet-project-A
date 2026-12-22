@@ -101,6 +101,7 @@ describe('season boundary (A37)', () => {
     const admin = await createUser({ role: 'admin', balance: 10_000 });
     const player = await createUser({ balance: 10_000 });
     const old = await openSeason();
+    await success(admin.client.rpc('withdraw', { p_amount: 50, p_request_id: randomUUID() }));
     // The spin holds the profile when the close arrives.
     const closing = await whileLocked(player.id, () => success<{ new_season_id: number }>(close(admin, old)), async (c) => {
       const { rows } = await c.query(`insert into public.game_rounds (user_id, game, request_id, request_payload, rules_version, bet, payout, outcome, season_id)
@@ -132,7 +133,7 @@ describe('season boundary (A37)', () => {
     const current = await openSeason();
     expect(spin.body.balanceBefore).toBe(10_000);
     expect(await sql('select season_id from public.game_rounds where user_id = $1 order by created_at', [player.id])).toEqual([{ season_id: old }, { season_id: current }]);
-    expect((await ledgerOf(admin.id)).filter((l) => l.type === 'withdraw')).toMatchObject([{ season_id: current }]);
+    expect((await ledgerOf(admin.id)).filter((l) => l.type === 'withdraw')).toMatchObject([{ season_id: old }, { season_id: current }]);
     expect((await results(closing.new_season_id)).map((r) => r.username)).not.toContain(newcomer.username);
     expect(await unreconciled()).toEqual([]);
   });
