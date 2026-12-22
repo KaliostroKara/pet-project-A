@@ -58,3 +58,6 @@ enabled = true
 
 [functions.admin-users]
 verify_jwt = true
+
+[functions.play]
+verify_jwt = true

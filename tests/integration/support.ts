@@ -145,8 +145,26 @@ export async function setConfig(patch: Record<string, unknown>): Promise<void> {
 }
 
 export const resetConfig = () => setConfig({
+  min_bet: 10, cooldown_ms: 1000, roulette_max_bets: 50,
   daily_floor: 10_000, deposit_min: 100, deposit_max: 100_000, terms_version: '1.3', terms_date: '2026-12-12',
 });
+
+export const tokenOf = async (user: TestUser) => (await user.client.auth.getSession()).data.session!.access_token;
+
+/** Calls an Edge Function the way a browser would, optionally without a user. */
+export async function invoke(name: string, user: TestUser | null, body: unknown, method = 'POST') {
+  const response = await fetch(`${url}/functions/v1/${name}`, {
+    method,
+    headers: {
+      apikey: publishableKey, 'Content-Type': 'application/json',
+      ...(user ? { Authorization: `Bearer ${await tokenOf(user)}` } : {}),
+    },
+    ...(method === 'POST' ? { body: JSON.stringify(body) } : {}),
+  });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- response shapes are what the tests assert
+  return { status: response.status, body: await response.json() as any };
+}
+export const play = (user: TestUser | null, body: unknown) => invoke('play', user, body);
 
 /** Error message of a call that must fail. */
 export async function failure(call: PromiseLike<{ data: unknown; error: { message: string } | null }>): Promise<string> {
@@ -162,23 +180,25 @@ export async function success<T = Record<string, unknown>>(call: PromiseLike<{ d
 }
 
 /** Runs statements as one signed-in user inside an open transaction of the given connection. */
-export async function actAs(c: pg.PoolClient, userId: string): Promise<void> {
-  await c.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: userId, role: 'authenticated' })]);
-  await c.query('set local role authenticated');
+export async function actAs(c: pg.PoolClient, userId: string, role: 'authenticated' | 'service_role' = 'authenticated'): Promise<void> {
+  await c.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: userId, role })]);
+  await c.query(`set local role ${role}`);
 }
 
 /**
  * Calls an RPC with a fixed decision time. The clock function is replaced only inside a
  * transaction on this connection, so no other session ever sees the replacement.
  */
-export async function rpcAt<T>(at: string, userId: string, call: string, commit = true): Promise<T> {
+export async function rpcAt<T>(
+  at: string, userId: string, call: string, commit = true, role: 'authenticated' | 'service_role' = 'authenticated',
+): Promise<T> {
   const c = await db.connect();
   try {
     await c.query('begin');
     const original = (await c.query<{ def: string }>("select pg_get_functiondef('private.decision_now'::regproc) as def")).rows[0]!.def;
     await c.query(`create or replace function private.decision_now() returns timestamptz language sql volatile
       set search_path = '' as $$ select ${pg.escapeLiteral(at)}::timestamptz $$`);
-    await actAs(c, userId);
+    await actAs(c, userId, role);
     const { rows } = await c.query<{ r: T }>(`select ${call} as r`);
     await c.query('reset role');
     await c.query(original);
