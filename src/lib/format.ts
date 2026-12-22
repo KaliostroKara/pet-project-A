@@ -1,0 +1,31 @@
+/** Exact whole number on the wire: a JSON number up to 2^53 − 1, a decimal string above (SPEC 3.2). */
+export type WholeAmount = number | string;
+
+const grouping = new Intl.NumberFormat('uk-UA', { useGrouping: 'always', maximumFractionDigits: 0 });
+
+/** Club chips as «$12 345». Exact for any whole amount. */
+export function formatChips(value: WholeAmount): string {
+  const n = BigInt(value);
+  const text = `$${grouping.format(n < 0n ? -n : n)}`;
+  return n < 0n ? `−${text}` : text;
+}
+
+/** A signed result such as «+$100» or «−$60». */
+export function formatSigned(value: WholeAmount): string {
+  return BigInt(value) > 0n ? `+${formatChips(value)}` : formatChips(value);
+}
+
+/** Calendar date in Kyiv as YYYY-MM-DD, comparable with last_bonus_date. */
+export function kyivDate(at: Date): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Kyiv', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(at);
+}
+
+/** Parses a signed whole amount typed by an admin. Null when it is not a safe nonzero integer. */
+export function parseSignedAmount(text: string): number | null {
+  const normalized = text.trim().replace('−', '-');
+  if (!/^[+-]?\d+$/.test(normalized)) return null;
+  const n = Number(normalized);
+  return Number.isSafeInteger(n) && n !== 0 ? n : null;
+}

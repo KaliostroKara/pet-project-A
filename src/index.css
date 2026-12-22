@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@fontsource/oswald/latin-500.css';
+@import '@fontsource/oswald/cyrillic-500.css';
+@import '@fontsource/oswald/latin-700.css';
+@import '@fontsource/oswald/cyrillic-700.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/cyrillic-400.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/cyrillic-600.css';
+
+@theme {
+  --color-ink: #0b0b0b;
+  --color-panel: #1a1714;
+  --color-line: #4a4038;
+  --color-flame: #ff9000;
+  --color-cream: #f2e6cf;
+  --color-muted: #b8aa94;
+  --color-gold: #e3b94f;
+  --color-alarm: #ff8f7a;
+  --font-heading: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink font-body text-cream antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-bold uppercase tracking-wide;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+}
+
+/* Poster rays behind the page header. */
+.poster-rays {
+  background: repeating-conic-gradient(from 0deg at 50% 130%, #ff900026 0deg 6deg, transparent 6deg 12deg);
+}

@@ -1,0 +1,56 @@
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
+import { Layout } from '../components/Layout.tsx';
+import { AcceptTerms } from '../pages/AcceptTerms.tsx';
+import { AdminLayout } from '../pages/admin/AdminLayout.tsx';
+import { TestAccounts } from '../pages/admin/TestAccounts.tsx';
+import { Users } from '../pages/admin/Users.tsx';
+import { Blocked, Pending } from '../pages/GateScreens.tsx';
+import { LegalPage } from '../pages/LegalPage.tsx';
+import { Lobby } from '../pages/Lobby.tsx';
+import { Login } from '../pages/Login.tsx';
+import { Register } from '../pages/Register.tsx';
+import { AdminOnly, AnonOnly, ApprovedOnly, GateScreen } from './guards.tsx';
+
+export const routes: RouteObject[] = [
+  {
+    element: <Layout />,
+    children: [
+      { path: '/terms', element: <LegalPage key="terms" text="terms" /> },
+      { path: '/privacy', element: <LegalPage key="privacy" text="privacy" /> },
+      { path: '/satire', element: <LegalPage key="satire" text="satire" /> },
+      {
+        element: <AnonOnly />,
+        children: [
+          { path: '/login', element: <Login /> },
+          { path: '/register', element: <Register /> },
+        ],
+      },
+      { path: '/accept-terms', element: <GateScreen path="/accept-terms"><AcceptTerms /></GateScreen> },
+      { path: '/pending', element: <GateScreen path="/pending"><Pending /></GateScreen> },
+      { path: '/blocked', element: <GateScreen path="/blocked"><Blocked /></GateScreen> },
+      {
+        element: <ApprovedOnly />,
+        children: [
+          { path: '/', element: <Lobby /> },
+          {
+            path: '/admin',
+            element: <AdminOnly />,
+            children: [
+              {
+                element: <AdminLayout />,
+                children: [
+                  { index: true, element: <Navigate to="/admin/users" replace /> },
+                  { path: 'users', element: <Users /> },
+                  { path: 'test-accounts', element: <TestAccounts /> },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      { path: '*', element: <Navigate to="/" replace /> },
+    ],
+  },
+];
+
+export const router = createBrowserRouter(routes);
