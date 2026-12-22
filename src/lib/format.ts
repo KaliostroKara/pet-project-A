@@ -1,5 +1,6 @@
-/** Exact whole number on the wire: a JSON number up to 2^53 − 1, a decimal string above (SPEC 3.2). */
-export type WholeAmount = number | string;
+import type { WholeAmount } from '../../supabase/functions/_shared/engine/index.ts';
+
+export type { WholeAmount };
 
 const grouping = new Intl.NumberFormat('uk-UA', { useGrouping: 'always', maximumFractionDigits: 0 });
 
