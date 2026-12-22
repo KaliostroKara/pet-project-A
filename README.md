@@ -36,6 +36,8 @@ npm run typecheck             # frontend and tests
 npm run typecheck:functions   # Edge Functions, with Deno
 npm test                      # unit tests, no network
 npm run test:int              # integration tests against the installation in .env.local
+                              # the weather tests need WEATHER_API_URL in supabase/functions/.env (see .env.example) and port 18080
+npm run assets                # PNG files in assets-src/ to WebP in public/assets/
 npm run build
 ```
 
