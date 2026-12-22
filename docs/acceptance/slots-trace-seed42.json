@@ -1,0 +1,415 @@
+{
+ "rulesVersion": "slots-2.0",
+ "seed": 42,
+ "bet": 100,
+ "note": "stops and busReel are zero-based; totalPayout after cap; events list only features that fired",
+ "firstRounds": [
+  {
+   "round": 1,
+   "stops": [
+    0,
+    34,
+    24,
+    17,
+    18
+   ],
+   "events": {},
+   "totalPayout": 240
+  },
+  {
+   "round": 2,
+   "stops": [
+    18,
+    21,
+    33,
+    31,
+    1
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 3,
+   "stops": [
+    19,
+    30,
+    18,
+    29,
+    1
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 4,
+   "stops": [
+    4,
+    16,
+    24,
+    24,
+    29
+   ],
+   "events": {},
+   "totalPayout": 200
+  },
+  {
+   "round": 5,
+   "stops": [
+    13,
+    23,
+    16,
+    15,
+    26
+   ],
+   "events": {},
+   "totalPayout": 160
+  },
+  {
+   "round": 6,
+   "stops": [
+    6,
+    2,
+    9,
+    34,
+    33
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 7,
+   "stops": [
+    33,
+    14,
+    8,
+    7,
+    1
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 8,
+   "stops": [
+    28,
+    31,
+    16,
+    29,
+    8
+   ],
+   "events": {},
+   "totalPayout": 80
+  },
+  {
+   "round": 9,
+   "stops": [
+    21,
+    34,
+    31,
+    3,
+    8
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 10,
+   "stops": [
+    13,
+    35,
+    20,
+    20,
+    19
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 11,
+   "stops": [
+    31,
+    23,
+    6,
+    4,
+    0
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 12,
+   "stops": [
+    15,
+    0,
+    0,
+    35,
+    33
+   ],
+   "events": {
+    "freeSpinsAwarded": 8
+   },
+   "totalPayout": 400
+  },
+  {
+   "round": 13,
+   "stops": [
+    8,
+    11,
+    26,
+    31,
+    26
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 14,
+   "stops": [
+    24,
+    10,
+    5,
+    18,
+    8
+   ],
+   "events": {},
+   "totalPayout": 680
+  },
+  {
+   "round": 15,
+   "stops": [
+    15,
+    5,
+    24,
+    29,
+    16
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 16,
+   "stops": [
+    24,
+    31,
+    35,
+    22,
+    17
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 17,
+   "stops": [
+    15,
+    23,
+    21,
+    15,
+    5
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 18,
+   "stops": [
+    20,
+    25,
+    19,
+    9,
+    3
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 19,
+   "stops": [
+    2,
+    29,
+    9,
+    4,
+    29
+   ],
+   "events": {},
+   "totalPayout": 0
+  },
+  {
+   "round": 20,
+   "stops": [
+    16,
+    28,
+    0,
+    29,
+    25
+   ],
+   "events": {},
+   "totalPayout": 0
+  }
+ ],
+ "firstOccurrence": {
+  "freeSpinsAwarded": {
+   "round": 12,
+   "stops": [
+    15,
+    0,
+    0,
+    35,
+    33
+   ],
+   "events": {
+    "freeSpinsAwarded": 8
+   },
+   "totalPayout": 400
+  },
+  "lendLeaseMultiplier": {
+   "round": 29,
+   "stops": [
+    1,
+    11,
+    31,
+    22,
+    34
+   ],
+   "events": {
+    "lendLeaseMultiplier": 2
+   },
+   "totalPayout": 320
+  },
+  "envelopesBetMultiplier": {
+   "round": 42,
+   "stops": [
+    16,
+    25,
+    4,
+    18,
+    16
+   ],
+   "events": {
+    "envelopesBetMultiplier": 5
+   },
+   "totalPayout": 500
+  },
+  "busReel": {
+   "round": 43,
+   "stops": [
+    20,
+    34,
+    18,
+    6,
+    14
+   ],
+   "events": {
+    "busReel": 1
+   },
+   "totalPayout": 520
+  },
+  "blackout": {
+   "round": 163,
+   "stops": [
+    15,
+    7,
+    22,
+    13,
+    0
+   ],
+   "events": {
+    "blackout": true
+   },
+   "totalPayout": 4200
+  }
+ },
+ "edgeRounds": [
+  {
+   "round": 13455,
+   "wordsBefore": 92418,
+   "stateBefore": 693203220,
+   "wordsConsumed": 7,
+   "stops": [
+    24,
+    16,
+    16,
+    19,
+    18
+   ],
+   "events": {
+    "envelopesBetMultiplier": 1
+   },
+   "totalPayout": 100,
+   "baseWin": 0,
+   "envelopeWin": 100,
+   "freeWin": 0,
+   "rawTotal": 100,
+   "confiscated": 0
+  },
+  {
+   "round": 42997,
+   "wordsBefore": 296056,
+   "stateBefore": 2132246274,
+   "wordsConsumed": 14,
+   "stops": [
+    2,
+    6,
+    9,
+    8,
+    3
+   ],
+   "events": {
+    "blackout": true,
+    "envelopesBetMultiplier": 1
+   },
+   "totalPayout": 1100,
+   "baseWin": 1000,
+   "envelopeWin": 100,
+   "freeWin": 0,
+   "rawTotal": 1100,
+   "confiscated": 0
+  },
+  {
+   "round": 104291,
+   "wordsBefore": 719483,
+   "stateBefore": 2895043297,
+   "wordsConsumed": 47,
+   "stops": [
+    18,
+    16,
+    35,
+    0,
+    0
+   ],
+   "events": {
+    "envelopesBetMultiplier": 10,
+    "freeSpinsAwarded": 8
+   },
+   "totalPayout": 3160,
+   "baseWin": 0,
+   "envelopeWin": 1000,
+   "freeWin": 2160,
+   "rawTotal": 3160,
+   "confiscated": 0
+  },
+  {
+   "round": 66672421,
+   "wordsBefore": 460207507,
+   "stateBefore": 4001153241,
+   "wordsConsumed": 106,
+   "stops": [
+    0,
+    34,
+    0,
+    35,
+    34
+   ],
+   "events": {
+    "freeSpinsAwarded": 20
+   },
+   "totalPayout": 500000,
+   "baseWin": 0,
+   "envelopeWin": 0,
+   "freeWin": 616720,
+   "rawTotal": 616720,
+   "confiscated": 116720
+  }
+ ],
+ "edgeNote": "One-based paid rounds in the same seed-42 stream. wordsBefore includes rejected words. stateBefore is the uint32 accumulator immediately before the first draw of the round. Stop indices are zero-based. Subtotals and excess are in whole units. No live forcing."
+}

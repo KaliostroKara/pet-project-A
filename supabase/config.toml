@@ -1,0 +1,66 @@
+# Local development stack for this build only. It is an isolated installation:
+# never link this directory to a project that holds friends' data.
+project_id = "patrioty-a"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.migrations]
+enabled = true
+
+[db.seed]
+enabled = false
+
+[realtime]
+enabled = false
+
+[studio]
+enabled = false
+
+[storage]
+enabled = false
+
+[analytics]
+enabled = false
+
+[local_smtp]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:5173"
+additional_redirect_urls = []
+jwt_expiry = 3600
+enable_signup = true
+enable_anonymous_sign_ins = false
+minimum_password_length = 8
+
+# Raised for local integration tests. Keep the platform defaults on a hosted project.
+[auth.rate_limit]
+sign_in_sign_ups = 10000
+token_refresh = 10000
+
+[auth.email]
+enabled = true
+enable_confirmations = false
+
+[edge_runtime]
+enabled = true
+
+[functions.admin-users]
+verify_jwt = true
+
+[functions.play]
+verify_jwt = true
+
+[functions.weather]
+verify_jwt = true

@@ -1,0 +1,1154 @@
+[
+ {
+  "source_no": 1,
+  "mascot": "taras",
+  "situation": "lobby_rank1",
+  "text": "{name}, ти перший! Як і я — перший, хто закрив збір на дрони. Закрив — і забув, де."
+ },
+ {
+  "source_no": 2,
+  "mascot": "taras",
+  "situation": "lobby_rank1",
+  "text": "Лідер! Скинь мені 10% як подяку платформі. Платформа — це я."
+ },
+ {
+  "source_no": 3,
+  "mascot": "taras",
+  "situation": "lobby_rank1",
+  "text": "Перше місце, бро. Я теж був першим. Поки не почали питати про звіти."
+ },
+ {
+  "source_no": 4,
+  "mascot": "taras",
+  "situation": "lobby_rank1",
+  "text": "{name} на вершині! Давай колаб: ти виграєш, я викладаю скрін, ніби це я."
+ },
+ {
+  "source_no": 5,
+  "mascot": "taras",
+  "situation": "lobby_top3",
+  "text": "{name}, {rank} місце! Майже п'єдестал. Я на п'єдесталі давно — стою на ньому з чужих донатів."
+ },
+ {
+  "source_no": 6,
+  "mascot": "taras",
+  "situation": "lobby_top3",
+  "text": "Ти в трійці! Мій промокод TARAS дає +0% до шансів. Але як звучить!"
+ },
+ {
+  "source_no": 7,
+  "mascot": "taras",
+  "situation": "lobby_top3",
+  "text": "{rank} місце — срібло чи бронза, неважливо. Я все одно продам це як свою перемогу."
+ },
+ {
+  "source_no": 8,
+  "mascot": "taras",
+  "situation": "lobby_top3",
+  "text": "Слава Україні, {name}! Ти в топі. А я в Дубаї. На волонтерській місії. В барі."
+ },
+ {
+  "source_no": 9,
+  "mascot": "taras",
+  "situation": "lobby_mid",
+  "text": "Слава Україні, {name}! Ти на {rank} місці. Задонать на мій новий айфон — ой, тобто на дрони."
+ },
+ {
+  "source_no": 10,
+  "mascot": "taras",
+  "situation": "lobby_mid",
+  "text": "{rank} місце — ні туди ні сюди. Як мій звіт за 2023-й."
+ },
+ {
+  "source_no": 11,
+  "mascot": "taras",
+  "situation": "lobby_mid",
+  "text": "Бро, ти на {rank} місці. На твоєму місці я б купив мій курс. На своєму місці я вже купив Porsche."
+ },
+ {
+  "source_no": 12,
+  "mascot": "taras",
+  "situation": "lobby_mid",
+  "text": "Привіт, {name}! Сьогодні збираю на пікап для фронту. Минулий пікап теж був для фронту. Стоїть під моїм будинком, чекає на фронт."
+ },
+ {
+  "source_no": 13,
+  "mascot": "taras",
+  "situation": "lobby_last",
+  "text": "{name}, ти останній. Не переживай, я теж починав з нуля. Потім відкрив збір."
+ },
+ {
+  "source_no": 14,
+  "mascot": "taras",
+  "situation": "lobby_last",
+  "text": "Останнє місце? Ідеальний кандидат на мій курс. Програвати ти вже вмієш, лишилось навчитися на цьому заробляти."
+ },
+ {
+  "source_no": 15,
+  "mascot": "taras",
+  "situation": "lobby_last",
+  "text": "{name}, ти на дні рейтингу. Зате чесно. Я от на вершині, але про це не будемо."
+ },
+ {
+  "source_no": 16,
+  "mascot": "taras",
+  "situation": "lobby_last",
+  "text": "Останній, але гордий! Зроби сторіз у вишиванці. Лайки не конвертуються у фішки, але хоч щось."
+ },
+ {
+  "source_no": 17,
+  "mascot": "taras",
+  "situation": "big_win",
+  "text": "{name}, +{amount}! 10% уже пішло на мій збір «на важливе». Звіт буде. Колись."
+ },
+ {
+  "source_no": 18,
+  "mascot": "taras",
+  "situation": "big_win",
+  "text": "Оце виграш! Я вчора виграв удесятеро більше. Скрін не покажу — телефон у ремонті. У Дубаї."
+ },
+ {
+  "source_no": 19,
+  "mascot": "taras",
+  "situation": "big_win",
+  "text": "+{amount}! Це все завдяки моєму промокоду. Ти його не вводив? Неважливо, все одно завдяки йому."
+ },
+ {
+  "source_no": 20,
+  "mascot": "taras",
+  "situation": "big_win",
+  "text": "Бачиш, працює! Мій курс «Казино як інвестиція» дав результат. Курс ти не купував, але енергія передалась."
+ },
+ {
+  "source_no": 21,
+  "mascot": "taras",
+  "situation": "big_win",
+  "text": "Вітаю! Як твій ментор беру 30%. Як волонтер — ще 20%. Як друг — решту."
+ },
+ {
+  "source_no": 22,
+  "mascot": "taras",
+  "situation": "big_win",
+  "text": "{amount} — гарна сума. Майже стільки я зібрав на «Байрактар». «Байрактара» досі нема, а сума ще є. Десь."
+ },
+ {
+  "source_no": 23,
+  "mascot": "taras",
+  "situation": "big_win",
+  "text": "Виграв? Терміново викладай сторіз і відміть мене. Я скажу, що це я тебе навчив."
+ },
+ {
+  "source_no": 24,
+  "mascot": "taras",
+  "situation": "big_win",
+  "text": "О, гроші! Відчуваю їх за три кілометри. Пора відкривати новий збір."
+ },
+ {
+  "source_no": 25,
+  "mascot": "taras",
+  "situation": "mega_win",
+  "text": "{name}, це ж {amount}! Я плачу. Від щастя. І від того, що це не мої. Поки що."
+ },
+ {
+  "source_no": 26,
+  "mascot": "taras",
+  "situation": "mega_win",
+  "text": "МЕГАВИГРАШ! Тепер ти офіційно мій найкращий друг, хрещений і бізнес-партнер. Реквізити в біо."
+ },
+ {
+  "source_no": 27,
+  "mascot": "taras",
+  "situation": "mega_win",
+  "text": "Таку суму я востаннє бачив, коли закривав збір на швидку для бригади. Гарна вийшла швидка: червона, двомісна, з відкидним дахом."
+ },
+ {
+  "source_no": 28,
+  "mascot": "taras",
+  "situation": "mega_win",
+  "text": "{amount}! Слухай, давай оформимо як мій виграш, а тобі — 5% і реклама на моїй сторінці. Чесна угода."
+ },
+ {
+  "source_no": 29,
+  "mascot": "taras",
+  "situation": "mega_win",
+  "text": "Я завжди казав, що ти переможець! Ну, не казав. Але думав. Ну, не думав. Але можу сказати зараз."
+ },
+ {
+  "source_no": 30,
+  "mascot": "taras",
+  "situation": "mega_win",
+  "text": "Мегавиграш! Податок на удачу — 50%. Сплачується мені. Закон я вже написав. У сторіз."
+ },
+ {
+  "source_no": 31,
+  "mascot": "taras",
+  "situation": "freespins_start",
+  "text": "Орел прилетів! Фріспіни — як допомога від партнерів: обіцяли багато, дійде скільки дійде."
+ },
+ {
+  "source_no": 32,
+  "mascot": "taras",
+  "situation": "freespins_start",
+  "text": "Безкоштовні спіни! Як мої збори: тобі безкоштовно, а платить хтось інший."
+ },
+ {
+  "source_no": 33,
+  "mascot": "taras",
+  "situation": "freespins_start",
+  "text": "Фріспіни! Знаєш, що ще безкоштовне? Моя порада: віддай половину виграшу мені."
+ },
+ {
+  "source_no": 34,
+  "mascot": "taras",
+  "situation": "freespins_start",
+  "text": "Орли! Американці надіслали фріспіни. Частину я вже розмитнив на себе."
+ },
+ {
+  "source_no": 35,
+  "mascot": "taras",
+  "situation": "freespins_start",
+  "text": "Free spins, бро! Я знав про це ще вчора. Інсайд. Звідки — не скажу. Звідусіль."
+ },
+ {
+  "source_no": 36,
+  "mascot": "taras",
+  "situation": "freespins_start",
+  "text": "Три орли — знак долі. Доля каже: задонать Тарасу."
+ },
+ {
+  "source_no": 37,
+  "mascot": "taras",
+  "situation": "freespins_end",
+  "text": "Фріспіни принесли {amount}. Звітую, як я вмію: «Гроші пішли на добру справу». На яку — не уточнюємо."
+ },
+ {
+  "source_no": 38,
+  "mascot": "taras",
+  "situation": "freespins_end",
+  "text": "{amount} за фріспіни! Мій прогноз справдився. Я прогнозував усе одразу, тому справдився."
+ },
+ {
+  "source_no": 39,
+  "mascot": "taras",
+  "situation": "freespins_end",
+  "text": "Підсумок фріспінів: тобі — {amount}, мені — мотивація. Рахуємо порівну."
+ },
+ {
+  "source_no": 40,
+  "mascot": "taras",
+  "situation": "freespins_end",
+  "text": "Все, орли полетіли. Як мої обіцянки: красиво і далеко."
+ },
+ {
+  "source_no": 41,
+  "mascot": "taras",
+  "situation": "freespins_end_zero",
+  "text": "Фріспіни дали нуль. Як мої звіти. Зате красиво було."
+ },
+ {
+  "source_no": 42,
+  "mascot": "taras",
+  "situation": "lose_streak",
+  "text": "Тобі потрібен мій курс «Як вигравати в казино» — всього $999. Я сам за ним програв лише двічі: квартиру і машину."
+ },
+ {
+  "source_no": 43,
+  "mascot": "taras",
+  "situation": "lose_streak",
+  "text": "Серія промахів? Ти просто не віриш у себе. Віру продаю в мерч-магазині, розміри S–XXL."
+ },
+ {
+  "source_no": 44,
+  "mascot": "taras",
+  "situation": "lose_streak",
+  "text": "{name}, програш — теж досвід. На твоєму досвіді я вже записую подкаст. Монетизований."
+ },
+ {
+  "source_no": 45,
+  "mascot": "taras",
+  "situation": "lose_streak",
+  "text": "Не здавайся! Я теж колись програвав. Потім просто перестав це показувати."
+ },
+ {
+  "source_no": 46,
+  "mascot": "taras",
+  "situation": "lose_streak",
+  "text": "Стільки програшів — це не серія, це система. Моя система. Вона працює. На мене."
+ },
+ {
+  "source_no": 47,
+  "mascot": "taras",
+  "situation": "lose_streak",
+  "text": "Бро, слот чесний. Я перевіряв. Я ніколи не брешу. Це вже десята брехня за сьогодні, але ця — правда."
+ },
+ {
+  "source_no": 48,
+  "mascot": "taras",
+  "situation": "lose_streak",
+  "text": "Програв? Відкрий збір «на відігратися». Я так живу з 2022-го, поки працює."
+ },
+ {
+  "source_no": 49,
+  "mascot": "taras",
+  "situation": "lose_streak",
+  "text": "Кожен програш наближає тебе до виграшу. Так каже математика. Я математику не знаю, але звучить переконливо."
+ },
+ {
+  "source_no": 50,
+  "mascot": "taras",
+  "situation": "max_bet",
+  "text": "Всі гроші на кон! Поважаю. Я теж так роблю. З чужими."
+ },
+ {
+  "source_no": 51,
+  "mascot": "taras",
+  "situation": "max_bet",
+  "text": "Максимальна ставка! Як мій максимальний збір: 2 мільйони на дрони. Дронів — 3. Мільйонів — 0."
+ },
+ {
+  "source_no": 52,
+  "mascot": "taras",
+  "situation": "max_bet",
+  "text": "Ризикуєш усім? Знімаю сторіз: «Мій учень іде ва-банк». Програєш — ти не мій учень."
+ },
+ {
+  "source_no": 53,
+  "mascot": "taras",
+  "situation": "max_bet",
+  "text": "Ва-банк! Виграєш — це мій промокод. Програєш — ти щось робив не так."
+ },
+ {
+  "source_no": 54,
+  "mascot": "taras",
+  "situation": "max_bet",
+  "text": "Максимальна ставка — максимальна віра. Віри в мене повно. Грошей теж — твоїх."
+ },
+ {
+  "source_no": 55,
+  "mascot": "taras",
+  "situation": "max_bet",
+  "text": "На все? Ти справжній патріот. Я дуже люблю справжніх патріотів. Вони найкраще донатять."
+ },
+ {
+  "source_no": 56,
+  "mascot": "taras",
+  "situation": "zero_balance",
+  "text": "Баланс нуль — зате душа багата. Виклади сторіз у вишиванці, хоч лайки збереш."
+ },
+ {
+  "source_no": 57,
+  "mascot": "taras",
+  "situation": "zero_balance",
+  "text": "$0. Знайома цифра. Саме стільки лишається на моїх зборах через тиждень."
+ },
+ {
+  "source_no": 58,
+  "mascot": "taras",
+  "situation": "zero_balance",
+  "text": "Нуль? Не біда. Відкрий збір «на фішки». Мама скине, кум скине, а я зроблю репост. За 15%."
+ },
+ {
+  "source_no": 59,
+  "mascot": "taras",
+  "situation": "zero_balance",
+  "text": "{name}, ти на нулі. Я теж колись був на нулі. Тепер я на Балі. Різниця — чужі гроші."
+ },
+ {
+  "source_no": 60,
+  "mascot": "taras",
+  "situation": "zero_balance",
+  "text": "Порожній рахунок — чиста карма. Карму можна продати. Куплю за $5."
+ },
+ {
+  "source_no": 61,
+  "mascot": "taras",
+  "situation": "zero_balance",
+  "text": "Нуль. Чекай бонусу опівночі. А поки — мій курс про пасивний дохід. Він справді пасивний: ти платиш, я відпочиваю."
+ },
+ {
+  "source_no": 62,
+  "mascot": "taras",
+  "situation": "daily_bonus",
+  "text": "Тобі нарахували {amount}! Держава дала — держава забере. Я посередник, беру 10%."
+ },
+ {
+  "source_no": 63,
+  "mascot": "taras",
+  "situation": "daily_bonus",
+  "text": "Бонус прийшов! Як гуманітарка: доходить, якщо ніхто дорогою не перехопить. Сьогодні пощастило."
+ },
+ {
+  "source_no": 64,
+  "mascot": "taras",
+  "situation": "daily_bonus",
+  "text": "Нові {amount}! Спланувати бюджет допоможе мій курс. Бюджет курсу — $9 999."
+ },
+ {
+  "source_no": 65,
+  "mascot": "taras",
+  "situation": "daily_bonus",
+  "text": "Новий день, бонус, кава — ідеально. Ще б хтось задонатив мені на каву. Тобто на дрони."
+ },
+ {
+  "source_no": 66,
+  "mascot": "taras",
+  "situation": "daily_bonus",
+  "text": "{name}, ти знову при грошах! Відчуваю, як пульсує мій збір."
+ },
+ {
+  "source_no": 67,
+  "mascot": "taras",
+  "situation": "deposit_request",
+  "text": "Заявку прийнято. Комісія Тараса — 20%. Ні, такої комісії немає. Поки що."
+ },
+ {
+  "source_no": 68,
+  "mascot": "taras",
+  "situation": "deposit_request",
+  "text": "Поповнюєш? Правильно! Гроші мають працювати. На мене."
+ },
+ {
+  "source_no": 69,
+  "mascot": "taras",
+  "situation": "deposit_request",
+  "text": "Заявку відправлено адміну. Він ще не знає, а я вже витратив половину."
+ },
+ {
+  "source_no": 70,
+  "mascot": "taras",
+  "situation": "deposit_request",
+  "text": "Поповнення — це інвестиція. В тебе. А ти — в мене. Ланцюжок довіри."
+ },
+ {
+  "source_no": 71,
+  "mascot": "taras",
+  "situation": "deposit_request",
+  "text": "Чекай апруву. Порада: поки чекаєш, задонать. Чекати веселіше."
+ },
+ {
+  "source_no": 72,
+  "mascot": "taras",
+  "situation": "deposit_approved",
+  "text": "Поповнення схвалено! Відчуваю енергію достатку. Здебільшого свого."
+ },
+ {
+  "source_no": 73,
+  "mascot": "taras",
+  "situation": "deposit_approved",
+  "text": "Схвалено! Бачиш, система працює. Тепер працюй на систему."
+ },
+ {
+  "source_no": 74,
+  "mascot": "taras",
+  "situation": "deposit_rejected",
+  "text": "Адмін відхилив заявку. Ось вона, корупція! Не те що в мене: в мене все прозоро. Прозоро, як тоновані вікна мого Porsche."
+ },
+ {
+  "source_no": 75,
+  "mascot": "taras",
+  "situation": "deposit_rejected",
+  "text": "Відхилено. Знаєш, хто ніколи не відхиляє твої гроші? Я."
+ },
+ {
+  "source_no": 76,
+  "mascot": "taras",
+  "situation": "deposit_rejected",
+  "text": "Відмова. Не здавайся: скинь мені на картку, я передам адміну. Чесне слово. Чесне слово — моя найдорожча послуга."
+ },
+ {
+  "source_no": 77,
+  "mascot": "major",
+  "situation": "lobby_rank1",
+  "text": "Громадянине {name}, ви на першому місці. Вітаю. Перший у рейтингу — перший у списку на уточнення даних."
+ },
+ {
+  "source_no": 78,
+  "mascot": "major",
+  "situation": "lobby_rank1",
+  "text": "{name}, скиньтеся на мою віллу. Ой, тобто на супутник для підрозділу. Супутник із басейном, два поверхи, Марбелья."
+ },
+ {
+  "source_no": 79,
+  "mascot": "major",
+  "situation": "lobby_rank1",
+  "text": "{name}, ви лідер. Люди з такими статками рідко бувають придатні. Обговоримо?"
+ },
+ {
+  "source_no": 80,
+  "mascot": "major",
+  "situation": "lobby_rank1",
+  "text": "Перше місце. Знаєте, хто ще на першому місці? Моя дружина — в рейтингу найбагатших домогосподарок області."
+ },
+ {
+  "source_no": 81,
+  "mascot": "major",
+  "situation": "lobby_top3",
+  "text": "{rank} місце. Непогано. Ще трохи — і можна говорити про бронювання. За помірну подяку."
+ },
+ {
+  "source_no": 82,
+  "mascot": "major",
+  "situation": "lobby_top3",
+  "text": "Ви в трійці лідерів. Пам'ятайте: від трійки до бусу — один дзвінок."
+ },
+ {
+  "source_no": 83,
+  "mascot": "major",
+  "situation": "lobby_top3",
+  "text": "{name}, {rank} місце. Ваша гра — як моя декларація: виглядає скромно, але всі все розуміють."
+ },
+ {
+  "source_no": 84,
+  "mascot": "major",
+  "situation": "lobby_top3",
+  "text": "Срібло чи бронза — неважливо. Конверти все одно приймаємо тільки в золоті."
+ },
+ {
+  "source_no": 85,
+  "mascot": "major",
+  "situation": "lobby_mid",
+  "text": "Громадянине {name}, ви на {rank} місці. Нічим не вирізняєтесь. Ідеальний профіль. Будьте на зв'язку."
+ },
+ {
+  "source_no": 86,
+  "mascot": "major",
+  "situation": "lobby_mid",
+  "text": "{rank} місце. Ні багатий, ні бідний. Таких беремо без черги і без знижок."
+ },
+ {
+  "source_no": 87,
+  "mascot": "major",
+  "situation": "lobby_mid",
+  "text": "Добрий день, {name}. Нагадую: оновити дані можна онлайн. А знайти вас ми можемо й офлайн."
+ },
+ {
+  "source_no": 88,
+  "mascot": "major",
+  "situation": "lobby_mid",
+  "text": "Ви на {rank} місці. Стабільно. Як мій оклад: 20 тисяч гривень. З них — вілла, Lexus і яхта. Вмію економити."
+ },
+ {
+  "source_no": 89,
+  "mascot": "major",
+  "situation": "lobby_last",
+  "text": "Громадянине {name}, ви на останньому місці. Зручно: до вас найпростіше під'їхати бусом."
+ },
+ {
+  "source_no": 90,
+  "mascot": "major",
+  "situation": "lobby_last",
+  "text": "Останнє місце. Грошей на відстрочку немає. Отже, придатний."
+ },
+ {
+  "source_no": 91,
+  "mascot": "major",
+  "situation": "lobby_last",
+  "text": "{name}, нижче падати нікуди. Хіба що в бус. Двері відчинені."
+ },
+ {
+  "source_no": 92,
+  "mascot": "major",
+  "situation": "lobby_last",
+  "text": "Останній у рейтингу — перший у моєму списку. Баланс у природі."
+ },
+ {
+  "source_no": 93,
+  "mascot": "major",
+  "situation": "zero",
+  "text": "Зеро. Ваші фішки мобілізовано. Відстрочка не передбачена."
+ },
+ {
+  "source_no": 94,
+  "mascot": "major",
+  "situation": "zero",
+  "text": "Випало зеро. Як і ваші шанси на відстрочку без подяки."
+ },
+ {
+  "source_no": 95,
+  "mascot": "major",
+  "situation": "zero",
+  "text": "Зеро! Усі ставки конфісковано на потреби оборони. Оборона моєї вілли — пріоритетний напрямок."
+ },
+ {
+  "source_no": 96,
+  "mascot": "major",
+  "situation": "zero",
+  "text": "Нуль. Саме стільки я задекларував. Саме стільки отримуєте ви."
+ },
+ {
+  "source_no": 97,
+  "mascot": "major",
+  "situation": "zero",
+  "text": "Зеро, громадянине. Вашу ставку оглянула ВЛК і визнала непридатною до виплати."
+ },
+ {
+  "source_no": 98,
+  "mascot": "major",
+  "situation": "zero",
+  "text": "Зеро — не програш. Це ваш внесок у супутник. У супутнику вже є сауна."
+ },
+ {
+  "source_no": 99,
+  "mascot": "major",
+  "situation": "zero",
+  "text": "Зеленим по білому: зеро. Підпишіть тут, тут і тут. Читати не обов'язково."
+ },
+ {
+  "source_no": 100,
+  "mascot": "major",
+  "situation": "zero",
+  "text": "Зеро. Навіть кулька служить. На відміну від вас."
+ },
+ {
+  "source_no": 101,
+  "mascot": "major",
+  "situation": "big_win",
+  "text": "Вітаю з виграшем, {name}. Не хвилюйтеся, ваші дані вже уточнено."
+ },
+ {
+  "source_no": 102,
+  "mascot": "major",
+  "situation": "big_win",
+  "text": "+{amount}. Гарна сума. Якраз на «консультацію» щодо відстрочки. Перша консультація платна. Друга теж."
+ },
+ {
+  "source_no": 103,
+  "mascot": "major",
+  "situation": "big_win",
+  "text": "Виграли {amount}? Задекларуйте. Не податковій — мені."
+ },
+ {
+  "source_no": 104,
+  "mascot": "major",
+  "situation": "big_win",
+  "text": "Красиво зіграли. Тепер красиво поділимося: вам — задоволення, мені — {amount}."
+ },
+ {
+  "source_no": 105,
+  "mascot": "major",
+  "situation": "big_win",
+  "text": "{name}, з таким везінням вам у розвідку. Або в мою бухгалтерію."
+ },
+ {
+  "source_no": 106,
+  "mascot": "major",
+  "situation": "big_win",
+  "text": "Вітаю! Виграш оформлено як «благодійна допомога майору на дрони». Дрони будуть. Поливати газон на віллі."
+ },
+ {
+  "source_no": 107,
+  "mascot": "major",
+  "situation": "big_win",
+  "text": "Виграли? Тихіше. Тут усі виграші проходять через мене. Як і всі буси."
+ },
+ {
+  "source_no": 108,
+  "mascot": "major",
+  "situation": "big_win",
+  "text": "Влучили в число! Бачите — ви вмієте влучати. Записую в штурмовики."
+ },
+ {
+  "source_no": 109,
+  "mascot": "major",
+  "situation": "lose_streak",
+  "text": "Ви програли п'ять разів поспіль. Це не невдача, це повістка від долі. Розпишіться."
+ },
+ {
+  "source_no": 110,
+  "mascot": "major",
+  "situation": "lose_streak",
+  "text": "П'ять поразок. По-військовому — «тактичний відступ». По-цивільному — «ви в мінусі»."
+ },
+ {
+  "source_no": 111,
+  "mascot": "major",
+  "situation": "lose_streak",
+  "text": "Громадянине, у вас серія невдач. Можу допомогти. Розцінки біля дверей. Тільки готівка."
+ },
+ {
+  "source_no": 112,
+  "mascot": "major",
+  "situation": "lose_streak",
+  "text": "Ще один програш — і я кваліфікую це як ухилення від виграшу. Карається за законом."
+ },
+ {
+  "source_no": 113,
+  "mascot": "major",
+  "situation": "lose_streak",
+  "text": "П'ять мимо. Кулька вас уникає. Як ви — нас."
+ },
+ {
+  "source_no": 114,
+  "mascot": "major",
+  "situation": "lose_streak",
+  "text": "Невдача за невдачею. Я б вам поспівчував, але співчуття в мене за прейскурантом."
+ },
+ {
+  "source_no": 115,
+  "mascot": "major",
+  "situation": "lose_streak",
+  "text": "{name}, ви програєте системно. Система — це я."
+ },
+ {
+  "source_no": 116,
+  "mascot": "major",
+  "situation": "lose_streak",
+  "text": "Не щастить? Можу оформити вашому балансу інвалідність. Документи — $3 000, термін — до вечора."
+ },
+ {
+  "source_no": 117,
+  "mascot": "major",
+  "situation": "max_bet",
+  "text": "Ставка на все? Сміливо. Саме таких ми шукаємо в штурмовий підрозділ."
+ },
+ {
+  "source_no": 118,
+  "mascot": "major",
+  "situation": "max_bet",
+  "text": "Ва-банк. Програєте — на вас чекає бус. Виграєте — бус чекатиме з квітами."
+ },
+ {
+  "source_no": 119,
+  "mascot": "major",
+  "situation": "max_bet",
+  "text": "Усе на кон? Я теж колись поставив усе — на кар'єру в ТЦК. Тепер у мене три квартири. Оформлені на бабусю."
+ },
+ {
+  "source_no": 120,
+  "mascot": "major",
+  "situation": "max_bet",
+  "text": "Максимальну ставку зафіксовано. Як і вашу адресу."
+ },
+ {
+  "source_no": 121,
+  "mascot": "major",
+  "situation": "max_bet",
+  "text": "Сміливо. Але справжній патріот ставить усе на супутник. Реквізити — у моєї тещі."
+ },
+ {
+  "source_no": 122,
+  "mascot": "major",
+  "situation": "max_bet",
+  "text": "Ва-банк — це добре. Поважаю людей, яким нічого втрачати. З ними найлегше домовитися."
+ },
+ {
+  "source_no": 123,
+  "mascot": "major",
+  "situation": "zero_balance",
+  "text": "Громадянине {name}, на рахунку нуль. Платити за відстрочку нічим. Висновки робіть самі."
+ },
+ {
+  "source_no": 124,
+  "mascot": "major",
+  "situation": "zero_balance",
+  "text": "$0. Відтепер ви непридатні до гри і придатні до служби."
+ },
+ {
+  "source_no": 125,
+  "mascot": "major",
+  "situation": "zero_balance",
+  "text": "Нуль на рахунку — значить, гроші вже пішли на ЗСУ. Через мене. Не дякуйте. Вілла подякує сама."
+ },
+ {
+  "source_no": 126,
+  "mascot": "major",
+  "situation": "zero_balance",
+  "text": "Грошей нема? Нічого, у нас є розстрочка на відстрочку. Під 40% річних."
+ },
+ {
+  "source_no": 127,
+  "mascot": "major",
+  "situation": "zero_balance",
+  "text": "Нуль. Чекайте бонусу опівночі. Не дочекаєтесь ви — дочекається бус."
+ },
+ {
+  "source_no": 128,
+  "mascot": "major",
+  "situation": "zero_balance",
+  "text": "Баланс нуль. Як і ваші шанси пояснити, чому ви досі не оновили дані."
+ },
+ {
+  "source_no": 129,
+  "mascot": "major",
+  "situation": "withdraw",
+  "text": "Дякуємо, дорогий 🤡 користувачу! Ваші гроші пішли на ЗСУ. Найближчим часом вам зателефонує майор і зорієнтує щодо подальших дій."
+ },
+ {
+  "source_no": 130,
+  "mascot": "major",
+  "situation": "withdraw",
+  "text": "Вивід {amount} успішний. Кошти зараховано на рахунок «Супутник-1». Супутник уже літає. Над Марбельєю."
+ },
+ {
+  "source_no": 131,
+  "mascot": "major",
+  "situation": "withdraw",
+  "text": "Дякуємо за {amount}! Вашу гуманітарку отримано. Вона вже в дорозі. До мого гаража."
+ },
+ {
+  "source_no": 132,
+  "mascot": "major",
+  "situation": "withdraw",
+  "text": "Ви вивели {amount}. Ми теж дещо вивели. Вас — на облік."
+ },
+ {
+  "source_no": 133,
+  "mascot": "major",
+  "situation": "withdraw",
+  "text": "Вивід підтверджено. До вас уже виїхав кур'єр. Кур'єр у формі. Їде бусом."
+ },
+ {
+  "source_no": 134,
+  "mascot": "major",
+  "situation": "withdraw",
+  "text": "Громадянине {name}, кошти виведено. Куди — державна таємниця. Підказка: там тепло і є басейн."
+ },
+ {
+  "source_no": 135,
+  "mascot": "major",
+  "situation": "withdraw",
+  "text": "{amount} зараховано. Вам оголошено подяку від командування. Подяка нематеріальна. На відміну від ваших грошей."
+ },
+ {
+  "source_no": 136,
+  "mascot": "major",
+  "situation": "daily_bonus",
+  "text": "Вам нараховано {amount}. Держава турбується. Держава — це я. Пам'ятайте добро."
+ },
+ {
+  "source_no": 137,
+  "mascot": "major",
+  "situation": "daily_bonus",
+  "text": "Бонус зараховано. Як мінімалка: щоб жили, але не розслаблялись."
+ },
+ {
+  "source_no": 138,
+  "mascot": "major",
+  "situation": "daily_bonus",
+  "text": "Новий день, {name}, нові {amount}. Частина — на супутник. Добровільно-примусово."
+ },
+ {
+  "source_no": 139,
+  "mascot": "major",
+  "situation": "daily_bonus",
+  "text": "Додали {amount}. Не дякуйте. Просто запам'ятайте, хто допоміг. Нагадаю на ВЛК."
+ },
+ {
+  "source_no": 140,
+  "mascot": "major",
+  "situation": "daily_bonus",
+  "text": "Бонус прибув. Це не подарунок. Це аванс за майбутню співпрацю."
+ },
+ {
+  "source_no": 141,
+  "mascot": "major",
+  "situation": "leader_change",
+  "text": "Увага! Новий лідер — {leader}. Попереднього лідера переведено в резерв. У мій особистий."
+ },
+ {
+  "source_no": 142,
+  "mascot": "major",
+  "situation": "leader_change",
+  "text": "{leader} очолив рейтинг. Вітаю. Тепер його рахунок вивчає спеціальна комісія. Комісія — це я."
+ },
+ {
+  "source_no": 143,
+  "mascot": "major",
+  "situation": "leader_change",
+  "text": "Зміна керівництва! {leader} на першому місці. Як завжди: новий начальник — нові конверти."
+ },
+ {
+  "source_no": 144,
+  "mascot": "major",
+  "situation": "leader_change",
+  "text": "{name}, вас обігнали. Ви тепер на {rank} місці. Лідера ще можна наздогнати. А от втекти від бусу — ні."
+ },
+ {
+  "source_no": 145,
+  "mascot": "major",
+  "situation": "leader_change",
+  "text": "Перше місце змінилось. Як і власник моєї вілли за документами. Тепер це тітка дружини."
+ },
+ {
+  "source_no": 146,
+  "mascot": "major",
+  "situation": "first_login",
+  "text": "Вітаю, {name}! Вашу реєстрацію схвалено. Ваші дані тепер у нас. Назавжди."
+ },
+ {
+  "source_no": 147,
+  "mascot": "major",
+  "situation": "first_login",
+  "text": "Ласкаво просимо до «Патріотів». Ви стали на облік. Добровільно. Нам так навіть приємніше."
+ },
+ {
+  "source_no": 148,
+  "mascot": "major",
+  "situation": "first_login",
+  "text": "Реєстрацію підтверджено. Ідентифікацію пройдено. ВЛК пройдено заочно: придатний."
+ },
+ {
+  "source_no": 149,
+  "mascot": "major",
+  "situation": "first_login",
+  "text": "Новенький! Знаєте, які в нас правила? Правил нема. Є домовленості."
+ },
+ {
+  "source_no": 150,
+  "mascot": "major",
+  "situation": "weather_diff",
+  "text": "У вас {here}°, у мене на віллі {there}°. Це не погода, це соціальна справедливість."
+ },
+ {
+  "source_no": 151,
+  "mascot": "major",
+  "situation": "weather_diff",
+  "text": "Різниця {diff}°. Скиньтеся на супутник — і у вас буде так само. Ні, не буде."
+ },
+ {
+  "source_no": 152,
+  "mascot": "major",
+  "situation": "weather_cold",
+  "text": "Холодно, громадянине? У бусі є пічка. Сідайте."
+ },
+ {
+  "source_no": 153,
+  "mascot": "major",
+  "situation": "weather_snow",
+  "text": "У вас сніг. У мене басейн підігрітий до 28°. Ваш донат працює."
+ },
+ {
+  "source_no": 154,
+  "mascot": "major",
+  "situation": "weather_rain",
+  "text": "Дощ? Чудово. Мокрий громадянин тікає повільніше."
+ },
+ {
+  "source_no": 155,
+  "mascot": "major",
+  "situation": "weather_warmer_home",
+  "text": "У вас тепліше, ніж у Марбельї? Підозріло. Уточнюємо ваші дані."
+ },
+ {
+  "source_no": 156,
+  "mascot": "major",
+  "situation": "weather_no_geo",
+  "text": "Геолокацію не дали? Нічого, ми вас і так знайдемо. Поки що показую Київ."
+ },
+ {
+  "source_no": 157,
+  "mascot": "major",
+  "situation": "weather_error",
+  "text": "Погода не завантажилась. Сервіс, мабуть, теж ухиляється."
+ },
+ {
+  "source_no": 158,
+  "mascot": "major",
+  "situation": "bus",
+  "text": "{name}, бус приїхав! Усі валети, дами й королі тепер шаблі. Добровільно, звісно."
+ },
+ {
+  "source_no": 159,
+  "mascot": "major",
+  "situation": "bus",
+  "text": "Барабан пройшов мобілізацію. Повістку вручено на місці, підпис не потрібен."
+ },
+ {
+  "source_no": 160,
+  "mascot": "major",
+  "situation": "bus",
+  "text": "Не бійся, {name}, це не за тобою. Поки що лише за картами."
+ },
+ {
+  "source_no": 161,
+  "mascot": "major",
+  "situation": "bus",
+  "text": "У туза була довідка про відстрочку. Я її не прочитав, бо бус уже їхав."
+ },
+ {
+  "source_no": 162,
+  "mascot": "major",
+  "situation": "bus",
+  "text": "План по барабанах виконано. Премію за перевиконання виписую собі."
+ },
+ {
+  "source_no": 163,
+  "mascot": "taras",
+  "situation": "blackout",
+  "text": "Світло вимкнули, а виграш лишився! Генератор мій, оренда твоя, {name}."
+ },
+ {
+  "source_no": 164,
+  "mascot": "taras",
+  "situation": "blackout",
+  "text": "Блекаут! Виграшні символи світяться, решта в темряві, як мій звіт про збір."
+ },
+ {
+  "source_no": 165,
+  "mascot": "taras",
+  "situation": "blackout",
+  "text": "Поки місто без світла, мій генератор крутить тобі барабани. Донат на пальне не забудь."
+ },
+ {
+  "source_no": 166,
+  "mascot": "taras",
+  "situation": "blackout",
+  "text": "Генератор купив за збором «на ЗСУ». Працює чудово, особливо в мене вдома."
+ },
+ {
+  "source_no": 167,
+  "mascot": "taras",
+  "situation": "lend_lease",
+  "text": "Ленд-ліз прибув! Виграш ×{mult}. Що було в накладній, краще не питай."
+ },
+ {
+  "source_no": 168,
+  "mascot": "taras",
+  "situation": "lend_lease",
+  "text": "Партнери надіслали ×10, дійшло ×{mult}. Решта осіла на складі в моєї тещі."
+ },
+ {
+  "source_no": 169,
+  "mascot": "taras",
+  "situation": "lend_lease",
+  "text": "Допомога доїхала, {name}! Майже вся. Ну, частково. Ну, щось доїхало."
+ },
+ {
+  "source_no": 170,
+  "mascot": "taras",
+  "situation": "lend_lease",
+  "text": "Ленд-ліз множить виграш ×{mult}. Логістика моя, комісія теж моя."
+ },
+ {
+  "source_no": 171,
+  "mascot": "major",
+  "situation": "envelopes",
+  "text": "Три конверти, {name}. Вибирай. Що в інших двох, моя особиста справа."
+ },
+ {
+  "source_no": 172,
+  "mascot": "major",
+  "situation": "envelopes",
+  "text": "Конверт це не хабар. Це подяка за швидкий розгляд."
+ },
+ {
+  "source_no": 173,
+  "mascot": "major",
+  "situation": "envelopes",
+  "text": "Відкривай акуратно: в одному твій виграш, в інших моя вілла."
+ },
+ {
+  "source_no": 174,
+  "mascot": "major",
+  "situation": "envelopes",
+  "text": "Конвертна схема запрацювала. Твій відсоток {amount}. Мій відсоток решта."
+ },
+ {
+  "source_no": 175,
+  "mascot": "major",
+  "situation": "envelopes_major",
+  "text": "Ой, а цей конверт був мій. Ставку повертаю, я ж не звір."
+ },
+ {
+  "source_no": 176,
+  "mascot": "major",
+  "situation": "envelopes_major",
+  "text": "Майор забрав собі. Але ставку лишив. Це називається соціальна відповідальність."
+ },
+ {
+  "source_no": 177,
+  "mascot": "major",
+  "situation": "envelopes_major",
+  "text": "У конверті розписка: «Взяв Майор». Ставку на, не плач."
+ },
+ {
+  "source_no": 178,
+  "mascot": "taras",
+  "situation": "golden_loaf",
+  "text": "Золотий батон! Хліб усьому голова, а золото голові на віллу."
+ },
+ {
+  "source_no": 179,
+  "mascot": "taras",
+  "situation": "golden_loaf",
+  "text": "{name}, ти знайшов батон! Попередній власник шукає його досі, разом із державою."
+ },
+ {
+  "source_no": 180,
+  "mascot": "taras",
+  "situation": "golden_loaf",
+  "text": "Золотий батон платить краще за чесну працю. Я перевіряв: чесна праця взагалі не платить."
+ },
+ {
+  "source_no": 181,
+  "mascot": "taras",
+  "situation": "golden_loaf",
+  "text": "Батон із чистого золота. Їсти не можна, декларувати не треба."
+ },
+ {
+  "source_no": 182,
+  "mascot": "major",
+  "situation": "confiscated",
+  "text": "Виграш понад 5 000 ставок конфісковано на супутник. Супутник дякує. Вілла теж."
+ },
+ {
+  "source_no": 183,
+  "mascot": "major",
+  "situation": "confiscated",
+  "text": "{name}, ти виграв забагато. Надлишок {amount} пішов на благодійність. Моя кишеня теж благодійність."
+ },
+ {
+  "source_no": 184,
+  "mascot": "major",
+  "situation": "confiscated",
+  "text": "Стеля виграшу як стеля в моїй віллі: висока, але не для тебе."
+ },
+ {
+  "source_no": 185,
+  "mascot": "major",
+  "situation": "satellite_launch",
+  "text": "Супутник №{count} запущено! На орбіту поки не вийшов, але басейн уже наповнили."
+ },
+ {
+  "source_no": 186,
+  "mascot": "major",
+  "situation": "satellite_launch",
+  "text": "Збір закрито! Звіт буде, щойно супутник повернеться з Марбельї."
+ },
+ {
+  "source_no": 187,
+  "mascot": "major",
+  "situation": "satellite_launch",
+  "text": "Дякую донорам! Супутник №{count} запущено. Куди, не скажу: військова таємниця."
+ },
+ {
+  "source_no": 188,
+  "mascot": "major",
+  "situation": "satellite_negative",
+  "text": "Збір у мінусі. Ви що, виграєте?! Це саботаж, {name}."
+ },
+ {
+  "source_no": 189,
+  "mascot": "major",
+  "situation": "satellite_negative",
+  "text": "Запуск супутника відкладено. Через вас я продаю другу дачу."
+ },
+ {
+  "source_no": 190,
+  "mascot": "taras",
+  "situation": "freespins_start",
+  "text": "Летимо на Острів! Квиток за рахунок збору, сонце за рахунок донорів."
+ },
+ {
+  "source_no": 191,
+  "mascot": "taras",
+  "situation": "freespins_start",
+  "text": "Острів, {name}! Тут шаблі прилипають, як я до бюджету."
+ },
+ {
+  "source_no": 192,
+  "mascot": "taras",
+  "situation": "freespins_start",
+  "text": "Фріспіни на Острові: шабля, що впала, лишається до кінця. Як посада в мого кума."
+ }
+]
