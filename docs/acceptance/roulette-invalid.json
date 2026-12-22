@@ -1,0 +1,249 @@
+{
+  "firstStage": "M2",
+  "cases": [
+    {
+      "id": "N01",
+      "bets": [],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N02",
+      "bets": [
+        {
+          "type": "straight",
+          "numbers": [
+            37
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N03",
+      "bets": [
+        {
+          "type": "straight",
+          "numbers": [
+            -1
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N04",
+      "bets": [
+        {
+          "type": "straight",
+          "numbers": [
+            0,
+            1
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N05",
+      "bets": [
+        {
+          "type": "split",
+          "numbers": [
+            3,
+            4
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N06",
+      "bets": [
+        {
+          "type": "split",
+          "numbers": [
+            0,
+            4
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N07",
+      "bets": [
+        {
+          "type": "split",
+          "numbers": [
+            4,
+            4
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N08",
+      "bets": [
+        {
+          "type": "street",
+          "numbers": [
+            0,
+            1,
+            2
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N09",
+      "bets": [
+        {
+          "type": "corner",
+          "numbers": [
+            3,
+            4,
+            6,
+            7
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N10",
+      "bets": [
+        {
+          "type": "corner",
+          "numbers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N11",
+      "bets": [
+        {
+          "type": "line",
+          "numbers": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N12",
+      "bets": [
+        {
+          "type": "column",
+          "index": 0,
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N13",
+      "bets": [
+        {
+          "type": "dozen",
+          "index": 4,
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N14",
+      "bets": [
+        {
+          "type": "red",
+          "amount": 9
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N15",
+      "bets": [
+        {
+          "type": "odd",
+          "amount": 10.5
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N16",
+      "bets": [
+        {
+          "type": "even",
+          "amount": "10"
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N17",
+      "bets": [
+        {
+          "type": "red",
+          "amount": 100,
+          "numbers": [
+            7
+          ]
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N18",
+      "bets": [
+        {
+          "type": "straight",
+          "numbers": [
+            3.5
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    },
+    {
+      "id": "N19",
+      "bets": [
+        {
+          "type": "split",
+          "numbers": [
+            35,
+            38
+          ],
+          "amount": 100
+        }
+      ],
+      "expected": "invalid_request"
+    }
+  ]
+}

@@ -1,0 +1,1101 @@
+{
+ "rulesVersion": "slots-2.0",
+ "firstStage": "M3",
+ "paytableUnit": "lineBet = bet / 10",
+ "cases": [
+  {
+   "id": "S01",
+   "bet": 100,
+   "grid": [
+    [
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "K",
+     "K",
+     "K"
+    ],
+    [
+     "Q",
+     "Q",
+     "Q"
+    ],
+    [
+     "J",
+     "J",
+     "J"
+    ],
+    [
+     "K",
+     "K",
+     "K"
+    ]
+   ],
+   "context": "base",
+   "expected": {
+    "lineWins": [],
+    "win": 0,
+    "scatterCount": 0,
+    "envelopeCount": 0,
+    "awarded": 0,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S02",
+   "bet": 100,
+   "grid": [
+    [
+     "A",
+     "trident",
+     "A"
+    ],
+    [
+     "K",
+     "trident",
+     "K"
+    ],
+    [
+     "Q",
+     "trident",
+     "Q"
+    ],
+    [
+     "J",
+     "J",
+     "J"
+    ],
+    [
+     "K",
+     "K",
+     "K"
+    ]
+   ],
+   "context": "base",
+   "expected": {
+    "lineWins": [
+     {
+      "line": 1,
+      "symbol": "trident",
+      "count": 3,
+      "multiplier": 20,
+      "amount": 200
+     }
+    ],
+    "win": 200,
+    "scatterCount": 0,
+    "envelopeCount": 0,
+    "awarded": 0,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S03",
+   "bet": 100,
+   "grid": [
+    [
+     "A",
+     "sabre",
+     "A"
+    ],
+    [
+     "K",
+     "sabre",
+     "K"
+    ],
+    [
+     "Q",
+     "sabre",
+     "Q"
+    ],
+    [
+     "J",
+     "J",
+     "J"
+    ],
+    [
+     "K",
+     "K",
+     "K"
+    ]
+   ],
+   "context": "base",
+   "expected": {
+    "lineWins": [
+     {
+      "line": 1,
+      "symbol": "sabre",
+      "count": 3,
+      "multiplier": 40,
+      "amount": 400
+     },
+     {
+      "line": 10,
+      "symbol": "K",
+      "count": 3,
+      "multiplier": 8,
+      "amount": 80
+     }
+    ],
+    "win": 480,
+    "scatterCount": 0,
+    "envelopeCount": 0,
+    "awarded": 0,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S04",
+   "bet": 100,
+   "grid": [
+    [
+     "A",
+     "sabre",
+     "A"
+    ],
+    [
+     "K",
+     "sabre",
+     "K"
+    ],
+    [
+     "Q",
+     "sabre",
+     "Q"
+    ],
+    [
+     "J",
+     "trident",
+     "J"
+    ],
+    [
+     "K",
+     "K",
+     "K"
+    ]
+   ],
+   "context": "base",
+   "expected": {
+    "lineWins": [
+     {
+      "line": 1,
+      "symbol": "trident",
+      "count": 4,
+      "multiplier": 100,
+      "amount": 1000
+     },
+     {
+      "line": 10,
+      "symbol": "K",
+      "count": 3,
+      "multiplier": 8,
+      "amount": 80
+     }
+    ],
+    "win": 1080,
+    "scatterCount": 0,
+    "envelopeCount": 0,
+    "awarded": 0,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S05",
+   "bet": 100,
+   "grid": [
+    [
+     "A",
+     "trident",
+     "A"
+    ],
+    [
+     "K",
+     "trident",
+     "K"
+    ],
+    [
+     "Q",
+     "eagle",
+     "Q"
+    ],
+    [
+     "J",
+     "trident",
+     "J"
+    ],
+    [
+     "K",
+     "trident",
+     "K"
+    ]
+   ],
+   "context": "base",
+   "expected": {
+    "lineWins": [],
+    "win": 0,
+    "scatterCount": 1,
+    "envelopeCount": 0,
+    "awarded": 0,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S06",
+   "bet": 100,
+   "grid": [
+    [
+     "A",
+     "sabre",
+     "A"
+    ],
+    [
+     "K",
+     "sabre",
+     "K"
+    ],
+    [
+     "Q",
+     "sabre",
+     "Q"
+    ],
+    [
+     "J",
+     "patriot",
+     "J"
+    ],
+    [
+     "K",
+     "K",
+     "K"
+    ]
+   ],
+   "context": "base",
+   "expected": {
+    "lineWins": [
+     {
+      "line": 1,
+      "symbol": "sabre",
+      "count": 3,
+      "multiplier": 40,
+      "amount": 400
+     },
+     {
+      "line": 10,
+      "symbol": "K",
+      "count": 3,
+      "multiplier": 8,
+      "amount": 80
+     }
+    ],
+    "win": 480,
+    "scatterCount": 0,
+    "envelopeCount": 0,
+    "awarded": 0,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S07",
+   "bet": 100,
+   "grid": [
+    [
+     "eagle",
+     "A",
+     "A"
+    ],
+    [
+     "eagle",
+     "K",
+     "K"
+    ],
+    [
+     "eagle",
+     "Q",
+     "Q"
+    ],
+    [
+     "J",
+     "J",
+     "J"
+    ],
+    [
+     "K",
+     "K",
+     "K"
+    ]
+   ],
+   "context": "base",
+   "expected": {
+    "lineWins": [],
+    "win": 0,
+    "scatterCount": 3,
+    "envelopeCount": 0,
+    "awarded": 8,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S08",
+   "bet": 100,
+   "grid": [
+    [
+     "eagle",
+     "A",
+     "A"
+    ],
+    [
+     "eagle",
+     "K",
+     "K"
+    ],
+    [
+     "eagle",
+     "Q",
+     "Q"
+    ],
+    [
+     "eagle",
+     "J",
+     "J"
+    ],
+    [
+     "K",
+     "K",
+     "K"
+    ]
+   ],
+   "context": "base",
+   "expected": {
+    "lineWins": [],
+    "win": 0,
+    "scatterCount": 4,
+    "envelopeCount": 0,
+    "awarded": 12,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S09",
+   "bet": 100,
+   "grid": [
+    [
+     "eagle",
+     "A",
+     "A"
+    ],
+    [
+     "eagle",
+     "K",
+     "K"
+    ],
+    [
+     "eagle",
+     "Q",
+     "Q"
+    ],
+    [
+     "eagle",
+     "J",
+     "J"
+    ],
+    [
+     "eagle",
+     "K",
+     "K"
+    ]
+   ],
+   "context": "base",
+   "expected": {
+    "lineWins": [],
+    "win": 0,
+    "scatterCount": 5,
+    "envelopeCount": 0,
+    "awarded": 20,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S10",
+   "bet": 100,
+   "grid": [
+    [
+     "eagle",
+     "trident",
+     "A"
+    ],
+    [
+     "eagle",
+     "trident",
+     "K"
+    ],
+    [
+     "eagle",
+     "trident",
+     "Q"
+    ],
+    [
+     "J",
+     "J",
+     "J"
+    ],
+    [
+     "K",
+     "K",
+     "K"
+    ]
+   ],
+   "context": "free",
+   "expected": {
+    "lineWins": [
+     {
+      "line": 1,
+      "symbol": "trident",
+      "count": 3,
+      "multiplier": 40,
+      "amount": 400
+     }
+    ],
+    "win": 400,
+    "scatterCount": 3,
+    "envelopeCount": 0,
+    "awarded": 0,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S11",
+   "bet": 100,
+   "grid": [
+    [
+     "A",
+     "loaf",
+     "K"
+    ],
+    [
+     "K",
+     "loaf",
+     "Q"
+    ],
+    [
+     "Q",
+     "loaf",
+     "J"
+    ],
+    [
+     "J",
+     "loaf",
+     "A"
+    ],
+    [
+     "K",
+     "loaf",
+     "Q"
+    ]
+   ],
+   "context": "base",
+   "note": "Top prize: 5 × loaf on line 1 = 1500 × lineBet",
+   "expected": {
+    "lineWins": [
+     {
+      "line": 1,
+      "symbol": "loaf",
+      "count": 5,
+      "multiplier": 1500,
+      "amount": 15000
+     }
+    ],
+    "win": 15000,
+    "scatterCount": 0,
+    "envelopeCount": 0,
+    "awarded": 0,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S12",
+   "bet": 100,
+   "grid": [
+    [
+     "envelope",
+     "trident",
+     "A"
+    ],
+    [
+     "K",
+     "envelope",
+     "Q"
+    ],
+    [
+     "trident",
+     "J",
+     "envelope"
+    ],
+    [
+     "trident",
+     "trident",
+     "J"
+    ],
+    [
+     "K",
+     "trident",
+     "Q"
+    ]
+   ],
+   "context": "base",
+   "note": "envelope breaks lines like eagle; 3 envelopes award the pick",
+   "expected": {
+    "lineWins": [],
+    "win": 0,
+    "scatterCount": 0,
+    "envelopeCount": 3,
+    "awarded": 0,
+    "pickAwarded": true
+   }
+  },
+  {
+   "id": "S13",
+   "bet": 100,
+   "context": "bus",
+   "busReel": 2,
+   "grid": [
+    [
+     "trident",
+     "A",
+     "K"
+    ],
+    [
+     "trident",
+     "Q",
+     "J"
+    ],
+    [
+     "A",
+     "K",
+     "eagle"
+    ],
+    [
+     "trident",
+     "J",
+     "Q"
+    ],
+    [
+     "mace",
+     "K",
+     "A"
+    ]
+   ],
+   "note": "Reel index 2: every A/K/Q/J becomes sabre, eagle stays",
+   "expected": {
+    "gridAfter": [
+     [
+      "trident",
+      "A",
+      "K"
+     ],
+     [
+      "trident",
+      "Q",
+      "J"
+     ],
+     [
+      "sabre",
+      "sabre",
+      "eagle"
+     ],
+     [
+      "trident",
+      "J",
+      "Q"
+     ],
+     [
+      "mace",
+      "K",
+      "A"
+     ]
+    ],
+    "before": {
+     "lineWins": [],
+     "win": 0,
+     "scatterCount": 1,
+     "envelopeCount": 0,
+     "awarded": 0,
+     "pickAwarded": false
+    },
+    "lineWins": [
+     {
+      "line": 2,
+      "symbol": "trident",
+      "count": 4,
+      "multiplier": 100,
+      "amount": 1000
+     },
+     {
+      "line": 6,
+      "symbol": "trident",
+      "count": 3,
+      "multiplier": 20,
+      "amount": 200
+     }
+    ],
+    "win": 1200,
+    "scatterCount": 1,
+    "envelopeCount": 0,
+    "awarded": 0,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S14",
+   "bet": 100,
+   "context": "blackout",
+   "grid": [
+    [
+     "A",
+     "trident",
+     "A"
+    ],
+    [
+     "K",
+     "trident",
+     "K"
+    ],
+    [
+     "Q",
+     "trident",
+     "Q"
+    ],
+    [
+     "J",
+     "J",
+     "J"
+    ],
+    [
+     "K",
+     "K",
+     "K"
+    ]
+   ],
+   "heldMask": [
+    [
+     false,
+     true,
+     false
+    ],
+    [
+     false,
+     true,
+     false
+    ],
+    [
+     false,
+     true,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "respinWindow": [
+    [
+     "loaf",
+     "mace",
+     "loaf"
+    ],
+    [
+     "sabre",
+     "mace",
+     "J"
+    ],
+    [
+     "Q",
+     "A",
+     "K"
+    ],
+    [
+     "trident",
+     "trident",
+     "A"
+    ],
+    [
+     "J",
+     "sabre",
+     "Q"
+    ]
+   ],
+   "note": "Held winning cells stay, others take the respin window at the same row",
+   "expected": {
+    "before": {
+     "lineWins": [
+      {
+       "line": 1,
+       "symbol": "trident",
+       "count": 3,
+       "multiplier": 20,
+       "amount": 200
+      }
+     ],
+     "win": 200,
+     "scatterCount": 0,
+     "envelopeCount": 0,
+     "awarded": 0,
+     "pickAwarded": false
+    },
+    "gridAfter": [
+     [
+      "loaf",
+      "trident",
+      "loaf"
+     ],
+     [
+      "sabre",
+      "trident",
+      "J"
+     ],
+     [
+      "Q",
+      "trident",
+      "K"
+     ],
+     [
+      "trident",
+      "trident",
+      "A"
+     ],
+     [
+      "J",
+      "sabre",
+      "Q"
+     ]
+    ],
+    "lineWins": [
+     {
+      "line": 1,
+      "symbol": "trident",
+      "count": 5,
+      "multiplier": 400,
+      "amount": 4000
+     },
+     {
+      "line": 10,
+      "symbol": "trident",
+      "count": 3,
+      "multiplier": 20,
+      "amount": 200
+     }
+    ],
+    "win": 4200,
+    "scatterCount": 0,
+    "envelopeCount": 0,
+    "awarded": 0,
+    "pickAwarded": false
+   }
+  },
+  {
+   "id": "S15",
+   "bet": 100,
+   "context": "free_sequence",
+   "note": "Sabres that land in free spins stick to the end of the bonus. Wins ×2",
+   "spins": [
+    {
+     "window": [
+      [
+       "A",
+       "sabre",
+       "K"
+      ],
+      [
+       "K",
+       "Q",
+       "J"
+      ],
+      [
+       "Q",
+       "J",
+       "A"
+      ],
+      [
+       "J",
+       "A",
+       "K"
+      ],
+      [
+       "A",
+       "K",
+       "Q"
+      ]
+     ],
+     "gridAfterSticky": [
+      [
+       "A",
+       "sabre",
+       "K"
+      ],
+      [
+       "K",
+       "Q",
+       "J"
+      ],
+      [
+       "Q",
+       "J",
+       "A"
+      ],
+      [
+       "J",
+       "A",
+       "K"
+      ],
+      [
+       "A",
+       "K",
+       "Q"
+      ]
+     ],
+     "stickyAfter": [
+      [
+       false,
+       true,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ]
+     ],
+     "expected": {
+      "lineWins": [],
+      "win": 0,
+      "scatterCount": 0,
+      "envelopeCount": 0,
+      "awarded": 0,
+      "pickAwarded": false
+     }
+    },
+    {
+     "window": [
+      [
+       "K",
+       "Q",
+       "J"
+      ],
+      [
+       "trident",
+       "trident",
+       "trident"
+      ],
+      [
+       "trident",
+       "A",
+       "Q"
+      ],
+      [
+       "trident",
+       "K",
+       "J"
+      ],
+      [
+       "Q",
+       "J",
+       "A"
+      ]
+     ],
+     "gridAfterSticky": [
+      [
+       "K",
+       "sabre",
+       "J"
+      ],
+      [
+       "trident",
+       "trident",
+       "trident"
+      ],
+      [
+       "trident",
+       "A",
+       "Q"
+      ],
+      [
+       "trident",
+       "K",
+       "J"
+      ],
+      [
+       "Q",
+       "J",
+       "A"
+      ]
+     ],
+     "stickyAfter": [
+      [
+       false,
+       true,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ]
+     ],
+     "expected": {
+      "lineWins": [
+       {
+        "line": 8,
+        "symbol": "trident",
+        "count": 4,
+        "multiplier": 200,
+        "amount": 2000
+       }
+      ],
+      "win": 2000,
+      "scatterCount": 0,
+      "envelopeCount": 0,
+      "awarded": 0,
+      "pickAwarded": false
+     }
+    },
+    {
+     "window": [
+      [
+       "J",
+       "A",
+       "Q"
+      ],
+      [
+       "K",
+       "sabre",
+       "A"
+      ],
+      [
+       "trident",
+       "Q",
+       "K"
+      ],
+      [
+       "A",
+       "trident",
+       "J"
+      ],
+      [
+       "K",
+       "J",
+       "Q"
+      ]
+     ],
+     "gridAfterSticky": [
+      [
+       "J",
+       "sabre",
+       "Q"
+      ],
+      [
+       "K",
+       "sabre",
+       "A"
+      ],
+      [
+       "trident",
+       "Q",
+       "K"
+      ],
+      [
+       "A",
+       "trident",
+       "J"
+      ],
+      [
+       "K",
+       "J",
+       "Q"
+      ]
+     ],
+     "stickyAfter": [
+      [
+       false,
+       true,
+       false
+      ],
+      [
+       false,
+       true,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ]
+     ],
+     "expected": {
+      "lineWins": [
+       {
+        "line": 1,
+        "symbol": "Q",
+        "count": 3,
+        "multiplier": 8,
+        "amount": 80
+       }
+      ],
+      "win": 80,
+      "scatterCount": 0,
+      "envelopeCount": 0,
+      "awarded": 0,
+      "pickAwarded": false
+     }
+    }
+   ],
+   "expectedTotal": 2080
+  }
+ ]
+}
