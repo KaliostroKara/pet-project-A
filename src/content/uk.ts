@@ -1,12 +1,23 @@
 /** Every UI string. Keys of the first block are fixed by SPEC 8.5. */
 export const uk = {
   casinoName: 'Патріоти',
+  slotsName: 'Донат-слоти Тараса',
   rouletteName: 'Рулетка майора Бусенка',
   spin: 'Крутити',
+  maxBet: 'Ва-банк',
   deposit: 'Поповнити',
   withdraw: 'Вивести на ЗСУ',
   leaderboard: 'Рейтинг донорів',
   seasonNet: 'Підсумок сезону',
+
+  featureBus: 'Бусифікація',
+  featureBlackout: 'Блекаут: працює генератор',
+  featureLendLease: 'Ленд-ліз: дійшло ×{mult}',
+  featureEnvelopes: 'Обери конверт',
+  envelopeOther: 'Розписка: забрав Майор',
+  envelopeMajor: 'Майор забрав собі. Ставку повернуто',
+  featureIsland: 'Острів · фріспіни ×2',
+  confiscated: 'Конфісковано на супутник',
 
   common: {
     loading: 'Завантаження…',
@@ -99,6 +110,32 @@ export const uk = {
     spinning: 'Крутимо…',
     scenario: 'Тестовий сценарій',
     noScenario: 'без сценарію',
+  },
+
+  slots: {
+    bet: 'Ставка',
+    less: 'Менша ставка',
+    more: 'Більша ставка',
+    reels: 'Барабани',
+    win: 'Виграш',
+    next: 'Далі',
+    skip: 'Пропустити все',
+    spinOf: 'Фріспін {n} з {total}',
+    islandTotal: 'Острів приніс {amount}',
+    envelope: 'Конверт {n}',
+    prize: 'У конверті {amount}',
+    lines: 'Лінії',
+    envelopes: 'Конверт ×{mult}',
+    freeSpins: 'Фріспіни ({count})',
+    line: 'Лінія {n}: {symbol} × {count}',
+    scenarios: {
+      mega_win: 'мегавиграш', big_win: 'великий виграш', freespins: 'фріспіни', envelopes: 'конверти', bus: 'бусифікація',
+      blackout: 'блекаут', lend_lease: 'ленд-ліз', loss: 'програш',
+    },
+    symbols: {
+      sabre: 'Шабля', eagle: 'Орел', envelope: 'Конверт', loaf: 'Золотий батон', trident: 'Тризуб', mace: 'Булава',
+      patriot: 'Петріот', liberty: 'Свобода', A: 'A', K: 'K', Q: 'Q', J: 'J',
+    },
   },
 
   roulette: {

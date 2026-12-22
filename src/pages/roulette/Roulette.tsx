@@ -1,23 +1,24 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { colorOf, type RouletteBet, type RouletteForce, type RouletteOutcome } from '../../../supabase/functions/_shared/engine/index.ts';
 import { BalanceLine } from '../../components/BalanceLine.tsx';
 import { CommandStatus } from '../../components/CommandStatus.tsx';
 import { useMascot } from '../../components/mascot/MascotProvider.tsx';
 import { RoundSummary } from '../../components/RoundSummary.tsx';
+import { ScenarioPicker } from '../../components/ScenarioPicker.tsx';
 import { Button, Card, ErrorNote, Loading } from '../../components/ui/index.tsx';
 import { fill, uk } from '../../content/uk.ts';
 import { keys, useMe, usePublicConfig } from '../../hooks/queries.ts';
-import { useCommand, type CommandResult } from '../../hooks/useCommand.ts';
+import { useGame, type Settled } from '../../hooks/useGame.ts';
 import { useReducedMotion } from '../../hooks/useReducedMotion.ts';
-import { api, readRoulette, type Me, type PlayResponse, type PublicConfig } from '../../lib/api.ts';
+import { api, readRoulette, type Me, type PublicConfig } from '../../lib/api.ts';
 import { formatChips } from '../../lib/format.ts';
-import { rouletteReactions } from '../../lib/reactions.ts';
+import { rouletteLine } from '../../lib/reactions.ts';
 import { BettingTable } from './BettingTable.tsx';
 import { chipValues } from './table.ts';
 import { restingAt, rotationTo, Wheel } from './Wheel.tsx';
 
-type Scenario = '' | 'zero' | 'win' | 'loss' | 'number';
+type Scenario = keyof typeof uk.roulette.scenarios;
 
 const pill = { green: 'bg-felt', red: 'bg-rouge', black: 'bg-ink' };
 const NumberPill = ({ n }: { n: number }) => (
@@ -33,27 +34,18 @@ export function Roulette() {
 }
 
 function Game({ me, liveBalance, config }: { me: Me; liveBalance: number; config: PublicConfig }) {
-  const queryClient = useQueryClient();
   const mascot = useMascot();
-  const command = useCommand(me.id, 'game');
+  const game = useGame(me, liveBalance);
   const durationMs = useReducedMotion() ? 300 : 4000;
 
   const [chip, setChip] = useState<number | null>(null);
   const [bets, setBets] = useState<RouletteBet[]>([]);
-  const [scenario, setScenario] = useState<Scenario>('');
+  const [scenario, setScenario] = useState<Scenario | ''>('');
   const [forcedNumber, setForcedNumber] = useState('0');
   const [rotation, setRotation] = useState<number | null>(null);
-  /** Balance to show until the wheel stops. */
-  const [held, setHeld] = useState<number | null>(null);
   const [result, setResult] = useState<RouletteOutcome | null>(null);
-  const [error, setError] = useState<unknown>();
   const timer = useRef(0);
-  useEffect(() => () => {
-    if (timer.current === 0) return;
-    // Left while the wheel was turning: the round is settled, so show its balance elsewhere.
-    window.clearTimeout(timer.current);
-    void queryClient.invalidateQueries({ queryKey: [me.id] });
-  }, [queryClient, me.id]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const recent = useQuery({
     queryKey: [...keys.rounds(me.id), 'roulette', 10], queryFn: () => api.getRounds(me.id, 10, 'roulette'),
@@ -67,61 +59,37 @@ function Game({ me, liveBalance, config }: { me: Me; liveBalance: number; config
   const chips = chipValues(config.min_bet);
   const value = chip !== null && chips.includes(chip) ? chip : chips.includes(100) ? 100 : chips[0]!;
   const total = bets.reduce((sum, b) => sum + b.amount, 0);
-  const balance = held ?? liveBalance;
-  const spinning = held !== null;
-  const locked = spinning || command.phase !== 'idle';
+  const { balance, playing, locked } = game;
   const forced = Number(forcedNumber);
   const validForce = scenario !== 'number' || (/^\d+$/.test(forcedNumber) && forced <= 36);
 
-  const refresh = () => Promise.all([
-    queryClient.invalidateQueries({ queryKey: keys.me(me.id) }),
-    queryClient.invalidateQueries({ queryKey: keys.publicConfig }),
-    queryClient.invalidateQueries({ queryKey: keys.rounds(me.id) }),
-    queryClient.invalidateQueries({ queryKey: keys.ledger(me.id) }),
-    queryClient.invalidateQueries({ queryKey: keys.leaderboard(me.id) }),
-  ]);
-
-  const reveal = async (outcome: RouletteOutcome) => {
-    setResult(outcome);
-    await refresh();
-    setHeld(null);
-  };
-
-  const settle = async (answer: CommandResult<PlayResponse> | null) => {
-    if (answer?.type === 'done') {
-      const { outcome, events, loseStreak } = answer.value;
-      setRotation(rotationTo(outcome.number, angle));
-      timer.current = window.setTimeout(() => {
-        timer.current = 0;
-        void reveal(outcome);
-        mascot.react(events, rouletteReactions, {
-          payout: outcome.totalPayout, loseStreak,
-          values: { amount: formatChips(outcome.totalPayout - outcome.totalBet) },
-        });
-      }, durationMs);
-      return;
-    }
-    if (answer?.type === 'recovered') {
-      // The wheel is not replayed for a saved result, and the mascot stays silent.
-      const outcome = readRoulette(answer.receipt.result.outcome);
+  const show = async (settled: Settled | null) => {
+    if (!settled) return;
+    if (!settled.fresh) {
+      // A saved result appears at once: no new wheel run and no mascot.
+      const outcome = readRoulette(settled.outcome);
       if (outcome) {
         setRotation(restingAt(outcome.number));
-        return reveal(outcome);
+        setResult(outcome);
       }
+      return game.finish();
     }
-    if (answer?.type === 'not_applied') setError(uk.command.notApplied);
-    if (answer?.type === 'refused') setError(answer.error);
-    await refresh();
-    setHeld(null);
+    const { response } = settled;
+    if (response.game !== 'roulette') return game.finish();
+    const { outcome, events, loseStreak } = response;
+    setRotation(rotationTo(outcome.number, angle));
+    timer.current = window.setTimeout(() => {
+      setResult(outcome);
+      void game.finish();
+      mascot.react(events, (event) => rouletteLine(event, outcome, loseStreak));
+    }, durationMs);
   };
 
   const spin = async () => {
     const force: RouletteForce | undefined = scenario === '' ? undefined : scenario === 'number' ? { number: forced } : scenario;
-    setError(undefined);
     setResult(null);
-    setHeld(liveBalance);
     setScenario('');
-    await settle(await command.run((id) => api.play({ game: 'roulette', bets, ...(force === undefined ? {} : { force }) }, id)));
+    await show(await game.start({ game: 'roulette', bets, ...(force === undefined ? {} : { force }) }));
   };
 
   return (
@@ -132,10 +100,10 @@ function Game({ me, liveBalance, config }: { me: Me; liveBalance: number; config
       </div>
 
       <div className="grid items-center gap-4 md:grid-cols-2">
-        <Wheel rotation={angle} durationMs={spinning ? durationMs : 0} />
+        <Wheel rotation={angle} durationMs={playing ? durationMs : 0} />
         <Card className="flex min-h-40 flex-col gap-3">
           <div role="status" className="flex flex-col gap-3">
-            {spinning ? <p className="font-heading text-xl">{uk.game.spinning}</p> : shown && (
+            {playing ? <p className="font-heading text-xl">{uk.game.spinning}</p> : shown && (
               <>
                 <h2 className="text-sm text-muted">{result ? uk.game.result : uk.game.last}</h2>
                 <p className="flex items-center gap-3 text-lg">
@@ -154,8 +122,8 @@ function Game({ me, liveBalance, config }: { me: Me; liveBalance: number; config
         </Card>
       </div>
 
-      <CommandStatus phase={command.phase} onCheck={() => void command.check().then(settle)} />
-      {error !== undefined && <ErrorNote error={error} />}
+      <CommandStatus phase={game.phase} onCheck={() => void game.check().then(show)} />
+      {game.error !== undefined && <ErrorNote error={game.error} />}
 
       <fieldset disabled={locked} className="flex min-w-0 flex-col gap-3">
         <div role="radiogroup" aria-label={uk.roulette.chip} className="flex flex-wrap gap-2">
@@ -170,7 +138,7 @@ function Game({ me, liveBalance, config }: { me: Me; liveBalance: number; config
         </div>
         <p className="text-sm text-muted">{uk.roulette.tableHint}</p>
         <BettingTable
-          bets={bets} winning={spinning ? null : result?.number ?? null}
+          bets={bets} winning={playing ? null : result?.number ?? null}
           disabled={locked || bets.length >= config.roulette_max_bets}
           onPlace={(shape) => setBets((all) => [...all, { ...shape, amount: value } as RouletteBet])}
         />
@@ -186,24 +154,14 @@ function Game({ me, liveBalance, config }: { me: Me; liveBalance: number; config
         </div>
         {total > balance && <p className="text-alarm">{uk.errors.insufficient_funds}</p>}
         {me.is_test && (
-          <details className="rounded-md border border-flame p-3">
-            <summary className="min-h-11 cursor-pointer content-center">{uk.game.scenario}</summary>
-            <div className="flex flex-wrap gap-2 pt-2">
-              <select
-                aria-label={uk.game.scenario} value={scenario} onChange={(e) => setScenario(e.target.value as Scenario)}
-                className="min-h-11 rounded-md border border-line bg-panel px-3"
-              >
-                <option value="">{uk.game.noScenario}</option>
-                {Object.entries(uk.roulette.scenarios).map(([key, text]) => <option key={key} value={key}>{text}</option>)}
-              </select>
-              {scenario === 'number' && (
-                <input
-                  aria-label={uk.roulette.number} inputMode="numeric" value={forcedNumber} onChange={(e) => setForcedNumber(e.target.value)}
-                  className="min-h-11 w-20 rounded-md border border-line bg-panel px-3"
-                />
-              )}
-            </div>
-          </details>
+          <ScenarioPicker options={uk.roulette.scenarios} value={scenario} onChange={setScenario}>
+            {scenario === 'number' && (
+              <input
+                aria-label={uk.roulette.number} inputMode="numeric" value={forcedNumber} onChange={(e) => setForcedNumber(e.target.value)}
+                className="min-h-11 w-20 rounded-md border border-line bg-panel px-3"
+              />
+            )}
+          </ScenarioPicker>
         )}
         <Button className="min-h-14 text-xl" disabled={bets.length === 0 || total > balance || !validForce} onClick={() => void spin()}>
           {uk.spin}

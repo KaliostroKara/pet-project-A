@@ -3,22 +3,15 @@ import { AnimatePresence } from 'framer-motion';
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { keys } from '../../hooks/queries.ts';
 import { api, type Me } from '../../lib/api.ts';
-import { PhrasePicker, type Emotion, type Mascot, type PhraseContext } from '../../lib/phrases.ts';
-import { selectEvent, type Reaction } from '../../lib/reactions.ts';
+import { PhrasePicker, type Emotion, type Mascot } from '../../lib/phrases.ts';
+import { selectEvent, type Line } from '../../lib/reactions.ts';
 import { MascotBubble } from './MascotBubble.tsx';
-
-export interface Line extends Omit<PhraseContext, 'values'> {
-  mascot: Mascot;
-  emotion: Emotion;
-  situation: string;
-  values?: Record<string, string>;
-}
 
 interface MascotApi {
   /** Queues one phrase. Nothing is shown when no phrase fits the situation. */
   say: (line: Line) => void;
   /** Comments on a freshly settled round with at most one bubble. */
-  react: (events: string[], reactions: Record<string, Reaction>, context: Omit<PhraseContext, 'values'> & { values?: Record<string, string> }) => void;
+  react: (events: string[], lineFor: (event: string) => Line | null) => void;
 }
 
 interface Bubble {
@@ -59,10 +52,10 @@ export function MascotProvider({ me, children }: { me: Me; children: ReactNode }
     const quietly = (line: Line) => void say(line).catch(() => undefined); // a missing joke never blocks play
     return {
       say: quietly,
-      react: (events, reactions, context) => {
+      react: (events, lineFor) => {
         const event = selectEvent(events, performance.now() - lastShownAt.current);
-        const reaction = event ? reactions[event] : undefined;
-        if (event && reaction) quietly({ ...reaction, situation: event, ...context });
+        const line = event ? lineFor(event) : null;
+        if (line) quietly(line);
       },
     };
   }, [picker, queryClient, userId, username]);

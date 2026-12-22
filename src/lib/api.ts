@@ -1,6 +1,6 @@
 import { FunctionsHttpError } from '@supabase/supabase-js';
 import * as z from 'zod';
-import type { RouletteBet, RouletteForce, RouletteOutcome } from '../../supabase/functions/_shared/engine/index.ts';
+import type { RouletteBet, RouletteForce, RouletteOutcome, SlotForce, SlotRoundOutcome } from '../../supabase/functions/_shared/engine/index.ts';
 import { uk } from '../content/uk.ts';
 import { supabase } from './supabase.ts';
 
@@ -160,18 +160,44 @@ const RouletteOutcomeShape = z.looseObject({
 });
 const asRoulette = RouletteOutcomeShape.transform((o) => o as unknown as RouletteOutcome);
 
-export type PlayRequest = { game: 'roulette'; bets: RouletteBet[]; force?: RouletteForce };
+const Evaluation = z.looseObject({
+  lineWins: z.array(z.looseObject({ line: z.int(), symbol: z.string(), count: z.int(), multiplier: z.int(), amount: Whole })),
+  win: Whole, winningCells: z.array(z.array(z.boolean())), scatterCount: z.int(), envelopeCount: z.int(),
+});
+const Grid = z.array(z.array(z.string()).length(3)).length(5);
+const SlotOutcomeShape = z.looseObject({
+  rulesVersion: z.literal('slots-2.0'),
+  bet: z.int(), initialGrid: Grid,
+  bus: z.object({ reel: z.int() }).nullable(),
+  blackout: z.looseObject({ before: Evaluation }).nullable(),
+  base: Evaluation.extend({ grid: Grid }),
+  lendLease: z.object({ multiplier: z.int(), before: Whole, after: Whole }).nullable(),
+  baseWin: Whole,
+  envelopes: z.object({ count: z.int(), betMultiplier: z.int(), amount: Whole }).nullable(),
+  freeSpins: z.object({
+    awarded: z.int(), win: Whole,
+    spins: z.array(z.looseObject({ grid: Grid, sticky: z.array(z.array(z.boolean())), evaluation: Evaluation })),
+  }).nullable(),
+  rawTotal: Whole, confiscated: Whole, totalPayout: z.int(),
+});
+const asSlots = SlotOutcomeShape.transform((o) => o as unknown as SlotRoundOutcome);
 
-const PlayResponse = z.object({
+export type PlayRequest =
+  | { game: 'roulette'; bets: RouletteBet[]; force?: RouletteForce }
+  | { game: 'slots'; bet: number; force?: SlotForce };
+
+const played = {
   roundId: z.uuid(),
-  game: z.literal('roulette'),
-  outcome: asRoulette,
   balanceBefore: z.int().nullable(),
   balance: z.int(),
   loseStreak: z.int(),
   events: z.array(z.string()),
   replayed: z.boolean(),
-});
+};
+const PlayResponse = z.discriminatedUnion('game', [
+  z.object({ ...played, game: z.literal('roulette'), outcome: asRoulette }),
+  z.object({ ...played, game: z.literal('slots'), outcome: asSlots }),
+]);
 export type PlayResponse = z.infer<typeof PlayResponse>;
 
 const Round = z.object({
@@ -245,3 +271,6 @@ export const api = {
 
 /** Outcome of a stored roulette round, or null when the row holds something else. */
 export const readRoulette = (outcome: unknown): RouletteOutcome | null => asRoulette.safeParse(outcome).data ?? null;
+
+/** Outcome of a stored slot round, or null when the row holds something else. */
+export const readSlots = (outcome: unknown): SlotRoundOutcome | null => asSlots.safeParse(outcome).data ?? null;
