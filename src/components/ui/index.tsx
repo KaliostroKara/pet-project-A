@@ -48,8 +48,9 @@ export function Badge({ children }: { children: ReactNode }) {
   return <span className="rounded bg-flame px-2 py-0.5 font-heading text-sm font-bold text-ink">{children}</span>;
 }
 
-export function Loading() {
-  return <p role="status" className="py-8 text-center text-muted">{uk.common.loading}</p>;
+/** `page` keeps the footer below the fold until the content arrives, so that nothing jumps. */
+export function Loading({ page = false }: { page?: boolean }) {
+  return <p role="status" className={`py-8 text-center text-muted ${page ? 'min-h-dvh' : ''}`}>{uk.common.loading}</p>;
 }
 
 export function ErrorNote({ error, onRetry }: { error: unknown; onRetry?: () => void }) {

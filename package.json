@@ -52,6 +52,7 @@
     "typecheck:functions": "deno check --config supabase/functions/deno.json --no-lock supabase/functions/admin-users/index.ts supabase/functions/play/index.ts supabase/functions/weather/index.ts",
     "test": "vitest run",
     "test:int": "vitest run --config vitest.int.config.ts",
+    "check:release": "node scripts/check-release.ts",
     "assets": "node scripts/optimize-assets.ts",
     "gen:phrases": "node scripts/gen-phrases-sql.ts",
     "sim:slots": "node scripts/simulate-slots.ts",

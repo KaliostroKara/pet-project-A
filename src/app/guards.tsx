@@ -12,7 +12,7 @@ import { useSession } from './session.tsx';
 /** Login and registration are only for visitors without a session. */
 export function AnonOnly() {
   const { userId } = useSession();
-  if (userId === undefined) return <Loading />;
+  if (userId === undefined) return <Loading page />;
   return userId ? <Navigate to="/" replace /> : <Outlet />;
 }
 
@@ -20,7 +20,7 @@ export function AnonOnly() {
 function WithMe({ children }: { children: (me: Me) => ReactNode }) {
   const { userId, signOut } = useSession();
   const me = useMe();
-  if (userId === undefined) return <Loading />;
+  if (userId === undefined) return <Loading page />;
   if (userId === null) return <Navigate to="/login" replace />;
   if (me.data) {
     return (
@@ -39,7 +39,7 @@ function WithMe({ children }: { children: (me: Me) => ReactNode }) {
       </div>
     );
   }
-  return <Loading />;
+  return <Loading page />;
 }
 
 /** A gate screen is shown only to the user whom that gate currently holds. */
@@ -49,7 +49,7 @@ export function GateScreen({ path, children }: { path: GatePath; children: React
 
 function Startup({ me, children }: { me: Me; children: ReactNode }) {
   const startup = useStartup(me.id);
-  if (startup.isPending) return <Loading />;
+  if (startup.isPending) return <Loading page />;
   return (
     <>
       {startup.isError && (

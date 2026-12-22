@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
+import { preloadGames } from '../app/games.ts';
 import { Backdrop } from '../components/Backdrop.tsx';
 import { LeaderRows } from '../components/LeaderRows.tsx';
 import { Banners } from '../components/lobby/Banners.tsx';
@@ -51,7 +52,8 @@ export function Lobby() {
     // An admin may have edited the phrases since the last visit.
     if (userId) void queryClient.invalidateQueries({ queryKey: keys.phrases(userId) });
   }, [queryClient, userId]);
-  if (!me || me.balance === null) return <Loading />;
+  useEffect(preloadGames, []);
+  if (!me || me.balance === null) return <Loading page />;
 
   return (
     <div className="grid gap-4 md:grid-cols-2">

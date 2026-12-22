@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import * as m from 'framer-motion/m';
 import { uk } from '../../content/uk.ts';
 import { assetUrl } from '../../lib/assets.ts';
 import type { Emotion, Mascot } from '../../lib/phrases.ts';
@@ -9,7 +9,7 @@ export function MascotBubble({ mascot, emotion, text, onDismiss }: {
   const image = assetUrl(`mascots/${mascot}_${emotion}`);
   const name = uk.mascots[mascot];
   return (
-    <motion.button
+    <m.button
       type="button"
       onClick={onDismiss}
       initial={{ opacity: 0, x: -48 }}
@@ -28,6 +28,6 @@ export function MascotBubble({ mascot, emotion, text, onDismiss }: {
         <span className="block font-heading text-sm font-bold uppercase">{name}</span>
         <span className="block break-words">{text}</span>
       </span>
-    </motion.button>
+    </m.button>
   );
 }

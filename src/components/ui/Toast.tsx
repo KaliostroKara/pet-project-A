@@ -1,4 +1,5 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
+import * as m from 'framer-motion/m';
 import { createContext, use, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 
 interface ToastItem {
@@ -39,7 +40,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div role="status" className="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center gap-2 px-4">
         <AnimatePresence>
           {items.map((t) => (
-            <motion.button
+            <m.button
               key={t.key}
               type="button"
               onClick={() => dismiss(t.key)}
@@ -49,7 +50,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               className="pointer-events-auto min-h-11 max-w-md rounded-md border-2 border-ink bg-gold px-4 py-2 font-semibold text-ink shadow-lg"
             >
               {t.text}
-            </motion.button>
+            </m.button>
           ))}
         </AnimatePresence>
       </div>

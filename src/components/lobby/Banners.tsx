@@ -25,6 +25,7 @@ export function Banners() {
           const { scrollLeft, clientWidth } = e.currentTarget;
           if (clientWidth > 0) setCurrent(Math.round(scrollLeft / clientWidth));
         }}
+        tabIndex={0}
         className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-lg border-2 border-flame [scrollbar-width:none] motion-reduce:scroll-auto"
       >
         {items.map(({ image, title, text }) => {

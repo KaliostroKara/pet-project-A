@@ -30,7 +30,7 @@ export function Roulette() {
   const { data: me } = useMe();
   const config = usePublicConfig();
   if (config.isError && !config.data) return <ErrorNote error={config.error} onRetry={() => void config.refetch()} />;
-  if (!me || me.balance === null || !config.data) return <Loading />;
+  if (!me || me.balance === null || !config.data) return <Loading page />;
   return <Game me={me} liveBalance={me.balance} config={config.data} />;
 }
 

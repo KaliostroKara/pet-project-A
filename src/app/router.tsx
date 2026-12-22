@@ -1,84 +1,76 @@
-import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
+import { createBrowserRouter, Navigate, Outlet, type RouteObject } from 'react-router';
 import { Layout } from '../components/Layout.tsx';
-import { AcceptTerms } from '../pages/AcceptTerms.tsx';
-import { AdminLayout } from '../pages/admin/AdminLayout.tsx';
-import { Deposits } from '../pages/admin/Deposits.tsx';
-import { Config } from '../pages/admin/Config.tsx';
-import { Ledger } from '../pages/admin/Ledger.tsx';
-import { Phrases } from '../pages/admin/Phrases.tsx';
-import { Reconcile } from '../pages/admin/Reconcile.tsx';
-import { Seasons } from '../pages/admin/Seasons.tsx';
-import { Stats } from '../pages/admin/Stats.tsx';
-import { TestAccounts } from '../pages/admin/TestAccounts.tsx';
-import { Users } from '../pages/admin/Users.tsx';
-import { Cashier } from '../pages/Cashier.tsx';
+import { Loading } from '../components/ui/index.tsx';
 import { Blocked, Pending } from '../pages/GateScreens.tsx';
-import { HallOfFame } from '../pages/HallOfFame.tsx';
-import { History } from '../pages/History.tsx';
-import { Leaderboard } from '../pages/Leaderboard.tsx';
-import { LegalPage } from '../pages/LegalPage.tsx';
 import { Lobby } from '../pages/Lobby.tsx';
 import { Login } from '../pages/Login.tsx';
-import { Register } from '../pages/Register.tsx';
-import { Roulette } from '../pages/roulette/Roulette.tsx';
-import { Rules } from '../pages/Rules.tsx';
-import { Slots } from '../pages/slots/Slots.tsx';
 import { AdminOnly, AnonOnly, ApprovedOnly, GateScreen } from './guards.tsx';
+import { loadRoulette, loadSlots } from './games.ts';
+import { PageFailed } from './PageFailed.tsx';
 
-export const routes: RouteObject[] = [
+type Page = NonNullable<RouteObject['lazy']>;
+
+/** Pages outside the entry path arrive on demand, so the first screen stays small. */
+const legal = (text: 'terms' | 'privacy' | 'satire'): Page => async () => {
+  const { LegalPage } = await import('../pages/LegalPage.tsx');
+  return { element: <LegalPage key={text} text={text} /> };
+};
+
+const admin: RouteObject[] = [
+  { index: true, element: <Navigate to="/admin/users" replace /> },
+  { path: 'users', lazy: async () => ({ Component: (await import('../pages/admin/Users.tsx')).Users }) },
+  { path: 'test-accounts', lazy: async () => ({ Component: (await import('../pages/admin/TestAccounts.tsx')).TestAccounts }) },
+  { path: 'deposits', lazy: async () => ({ Component: (await import('../pages/admin/Deposits.tsx')).Deposits }) },
+  { path: 'ledger', lazy: async () => ({ Component: (await import('../pages/admin/Ledger.tsx')).Ledger }) },
+  { path: 'phrases', lazy: async () => ({ Component: (await import('../pages/admin/Phrases.tsx')).Phrases }) },
+  { path: 'stats', lazy: async () => ({ Component: (await import('../pages/admin/Stats.tsx')).Stats }) },
+  { path: 'reconcile', lazy: async () => ({ Component: (await import('../pages/admin/Reconcile.tsx')).Reconcile }) },
+  { path: 'seasons', lazy: async () => ({ Component: (await import('../pages/admin/Seasons.tsx')).Seasons }) },
+  { path: 'config', lazy: async () => ({ Component: (await import('../pages/admin/Config.tsx')).Config }) },
+];
+
+const pages: RouteObject[] = [
+  { path: '/terms', lazy: legal('terms') },
+  { path: '/privacy', lazy: legal('privacy') },
+  { path: '/satire', lazy: legal('satire') },
   {
-    element: <Layout />,
+    element: <AnonOnly />,
     children: [
-      { path: '/terms', element: <LegalPage key="terms" text="terms" /> },
-      { path: '/privacy', element: <LegalPage key="privacy" text="privacy" /> },
-      { path: '/satire', element: <LegalPage key="satire" text="satire" /> },
-      {
-        element: <AnonOnly />,
-        children: [
-          { path: '/login', element: <Login /> },
-          { path: '/register', element: <Register /> },
-        ],
-      },
-      { path: '/accept-terms', element: <GateScreen path="/accept-terms"><AcceptTerms /></GateScreen> },
-      { path: '/pending', element: <GateScreen path="/pending"><Pending /></GateScreen> },
-      { path: '/blocked', element: <GateScreen path="/blocked"><Blocked /></GateScreen> },
-      {
-        element: <ApprovedOnly />,
-        children: [
-          { path: '/', element: <Lobby /> },
-          { path: '/slots', element: <Slots /> },
-          { path: '/roulette', element: <Roulette /> },
-          { path: '/cashier', element: <Cashier /> },
-          { path: '/leaderboard', element: <Leaderboard /> },
-          { path: '/hall-of-fame', element: <HallOfFame /> },
-          { path: '/history', element: <History /> },
-          { path: '/rules', element: <Rules /> },
-          {
-            path: '/admin',
-            element: <AdminOnly />,
-            children: [
-              {
-                element: <AdminLayout />,
-                children: [
-                  { index: true, element: <Navigate to="/admin/users" replace /> },
-                  { path: 'users', element: <Users /> },
-                  { path: 'test-accounts', element: <TestAccounts /> },
-                  { path: 'deposits', element: <Deposits /> },
-                  { path: 'ledger', element: <Ledger /> },
-                  { path: 'phrases', element: <Phrases /> },
-                  { path: 'stats', element: <Stats /> },
-                  { path: 'reconcile', element: <Reconcile /> },
-                  { path: 'seasons', element: <Seasons /> },
-                  { path: 'config', element: <Config /> },
-                ],
-              },
-            ],
-          },
-        ],
-      },
-      { path: '*', element: <Navigate to="/" replace /> },
+      { path: '/login', element: <Login /> },
+      { path: '/register', lazy: async () => ({ Component: (await import('../pages/Register.tsx')).Register }) },
     ],
   },
+  {
+    path: '/accept-terms',
+    element: <GateScreen path="/accept-terms"><Outlet /></GateScreen>,
+    children: [{ index: true, lazy: async () => ({ Component: (await import('../pages/AcceptTerms.tsx')).AcceptTerms }) }],
+  },
+  { path: '/pending', element: <GateScreen path="/pending"><Pending /></GateScreen> },
+  { path: '/blocked', element: <GateScreen path="/blocked"><Blocked /></GateScreen> },
+  {
+    element: <ApprovedOnly />,
+    children: [
+      { path: '/', element: <Lobby /> },
+      { path: '/slots', lazy: async () => ({ Component: (await loadSlots()).Slots }) },
+      { path: '/roulette', lazy: async () => ({ Component: (await loadRoulette()).Roulette }) },
+      { path: '/cashier', lazy: async () => ({ Component: (await import('../pages/Cashier.tsx')).Cashier }) },
+      { path: '/leaderboard', lazy: async () => ({ Component: (await import('../pages/Leaderboard.tsx')).Leaderboard }) },
+      { path: '/hall-of-fame', lazy: async () => ({ Component: (await import('../pages/HallOfFame.tsx')).HallOfFame }) },
+      { path: '/history', lazy: async () => ({ Component: (await import('../pages/History.tsx')).History }) },
+      { path: '/rules', lazy: async () => ({ Component: (await import('../pages/Rules.tsx')).Rules }) },
+      {
+        path: '/admin',
+        element: <AdminOnly />,
+        children: [{ lazy: async () => ({ Component: (await import('../pages/admin/AdminLayout.tsx')).AdminLayout }), children: admin }],
+      },
+    ],
+  },
+  { path: '*', element: <Navigate to="/" replace /> },
+];
+
+export const routes: RouteObject[] = [
+  // The inner boundary keeps the header and the footer when one page fails to load.
+  { element: <Layout />, hydrateFallbackElement: <Loading page />, children: [{ errorElement: <PageFailed />, children: pages }] },
 ];
 
 export const router = createBrowserRouter(routes);

@@ -55,7 +55,8 @@ export function BettingTable({ bets, winning, disabled, onPlace }: {
           const { type } = spot.shape;
           const text = outsideText(spot);
           const amount = placed.get(spot.key);
-          const name = fill(uk.roulette.bets[type], { n: spot.label });
+          const plain = fill(uk.roulette.bets[type], { n: spot.label });
+          const name = type === 'column' ? `${plain}, ${text}` : plain; // a voice user says what is printed
           return (
             <button
               key={spot.key}

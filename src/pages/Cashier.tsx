@@ -152,6 +152,6 @@ function CashierPage({ me, balance }: { me: Me; balance: number }) {
 
 export function Cashier() {
   const { data: me } = useMe();
-  if (!me || me.balance === null) return <Loading />;
+  if (!me || me.balance === null) return <Loading page />;
   return <CashierPage me={me} balance={me.balance} />;
 }

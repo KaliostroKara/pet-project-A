@@ -26,7 +26,7 @@ export function ConsentChecks({ onChange }: { onChange: (complete: boolean) => v
                 components={{
                   p: ({ children }) => <>{children}</>,
                   a: ({ href, children }) => (
-                    <a href={href} target="_blank" rel="noopener" className="text-flame underline underline-offset-4">{children}</a>
+                    <a href={href} target="_blank" rel="noopener" className="py-3 text-flame underline underline-offset-4">{children}</a>
                   ),
                 }}
               >
