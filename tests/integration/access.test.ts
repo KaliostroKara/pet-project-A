@@ -135,9 +135,13 @@ describe('catalog', () => {
     ]);
     expect(granted('authenticated')).toEqual([
       'private.is_admin', 'private.is_approved',
-      'public.accept_terms', 'public.admin_adjust_balance', 'public.admin_list_deposits', 'public.admin_list_users',
-      'public.admin_reconcile', 'public.admin_review_deposit', 'public.admin_set_status', 'public.admin_set_test', 'public.check_username', 'public.claim_daily_bonus', 'public.get_club_receipt',
-      'public.get_leaderboard', 'public.get_me', 'public.get_public_config', 'public.get_satellite', 'public.request_deposit', 'public.withdraw',
+      'public.accept_terms', 'public.admin_adjust_balance', 'public.admin_get_config', 'public.admin_ledger',
+      'public.admin_list_deposits', 'public.admin_list_users', 'public.admin_new_season', 'public.admin_purge_user',
+      'public.admin_reconcile', 'public.admin_reset_player', 'public.admin_review_deposit', 'public.admin_save_phrase',
+      'public.admin_set_status', 'public.admin_set_test', 'public.admin_stats', 'public.admin_update_config',
+      'public.check_username', 'public.claim_daily_bonus', 'public.get_club_receipt', 'public.get_hall_of_fame',
+      'public.get_leaderboard', 'public.get_me', 'public.get_public_config', 'public.get_satellite',
+      'public.request_deposit', 'public.withdraw',
     ]);
   });
 

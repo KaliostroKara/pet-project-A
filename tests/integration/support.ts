@@ -236,3 +236,37 @@ export async function whileLocked<T>(
     c.release();
   }
 }
+
+/** A settled Club round with its ledger entries, at a chosen time. The outcome is only a stub. */
+export async function round(
+  userId: string, bet: number, payout: number,
+  { game = 'roulette', at = new Date().toISOString(), outcome = {}, requestId = randomUUID() as string } = {},
+): Promise<string> {
+  const { id } = await one<{ id: string }>(
+    `insert into public.game_rounds (user_id, game, request_id, request_payload, rules_version, bet, payout, outcome, created_at, season_id)
+     values ($1, $2, $3, '{}', 'fixture', $4, $5, $6, $7, (select id from public.seasons where ended_at is null)) returning id`,
+    [userId, game, requestId, bet, payout, outcome, at]);
+  for (const [type, amount] of [['bet', -bet], ['win', payout]] as const) {
+    if (amount !== 0) {
+      await sql(`select private.apply_ledger($1, $2, $3, $4, null, null, null, (select id from public.seasons where ended_at is null), $5)`,
+        [userId, type, amount, id, at]);
+    }
+  }
+  return id;
+}
+
+/**
+ * Leaves only this file's accounts in the ranking and returns the undo, which also reopens the
+ * original season. Call the undo after cleanUp().
+ */
+export async function isolateSeason(): Promise<() => Promise<void>> {
+  const others = (await sql<{ id: string }>(
+    "update public.profiles set status = 'pending' where status = 'approved' and not is_test returning id")).map((r) => r.id);
+  const { id } = await one<{ id: number }>('select id from public.seasons where ended_at is null');
+  return async () => {
+    await sql('delete from public.season_results where season_id >= $1', [id]);
+    await sql('delete from public.seasons where id > $1', [id]);
+    await sql('update public.seasons set ended_at = null where id = $1', [id]);
+    await sql("update public.profiles set status = 'approved' where id = any($1)", [others]);
+  };
+}
