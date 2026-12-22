@@ -61,3 +61,6 @@ verify_jwt = true
 
 [functions.play]
 verify_jwt = true
+
+[functions.weather]
+verify_jwt = true

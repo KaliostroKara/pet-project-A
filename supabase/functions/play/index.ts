@@ -5,6 +5,7 @@ import {
   type EventContext, type RouletteBet, type RouletteForce, type SlotForce,
 } from '../_shared/engine/index.ts';
 import { getUser, json, serviceClient, servePost } from '../_shared/http.ts';
+import { accessRefusal, loadPlayer, type Config } from '../_shared/player.ts';
 
 const common = { requestId: z.uuid(), pocket: z.literal('club').default('club') };
 const RouletteForceSchema = z.union([
@@ -34,15 +35,10 @@ interface Game {
   /** The most this request can win. */
   highest: bigint;
   /** Limits an admin may change. A repeated request is not checked against them. */
-  allowed: (limits: Limits) => boolean;
+  allowed: (limits: Config) => boolean;
   draw: () => Drawn;
 }
 
-interface Limits { min_bet: number; cooldown_ms: number; roulette_max_bets: number; terms_version: string; terms_date: string }
-interface Profile {
-  status: string; is_test: boolean; erasure_state: string; balance: number; last_action_at: string | null;
-  terms_version: string | null; accepted_terms_date: string | null; terms_accepted_at: string | null; age_confirmed_at: string | null;
-}
 interface StoredRound { bet: number; payout: number; outcome: unknown }
 interface Settlement {
   replayed: boolean; round_id: string; outcome: unknown;
@@ -91,18 +87,9 @@ servePost('play', async (req) => {
 
 async function play(userId: string, body: unknown) {
   const db = serviceClient();
-  const [profileResult, configResult] = await Promise.all([
-    db.from('profiles').select('*').eq('id', userId).maybeSingle<Profile>(),
-    db.from('game_config').select('*').eq('id', 1).single<Limits>(),
-  ]);
-  if (profileResult.error) throw profileResult.error;
-  if (configResult.error) throw configResult.error;
-  const profile = profileResult.data;
-  const config = configResult.data;
-
-  if (!profile || profile.status !== 'approved' || profile.erasure_state !== 'none') throw new Refusal(403, 'not_approved');
-  if (profile.terms_version !== config.terms_version || profile.accepted_terms_date !== config.terms_date
-    || !profile.terms_accepted_at || !profile.age_confirmed_at) throw new Refusal(403, 'terms_required');
+  const { profile, config } = await loadPlayer(db, userId);
+  const refusal = accessRefusal(profile, config);
+  if (refusal || !profile) throw new Refusal(403, refusal ?? 'not_approved');
   if (typeof body === 'object' && body !== null && 'force' in body && !profile.is_test) {
     throw new Refusal(403, 'force_not_allowed');
   }

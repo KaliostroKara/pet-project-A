@@ -129,12 +129,15 @@ describe('catalog', () => {
         and has_function_privilege(r.oid, p.oid, 'execute') order by 1, 2`);
     const granted = (role: string) => rows.filter((r) => r.role === role).map((r) => r.fn);
     expect(granted('anon')).toEqual(['public.check_username', 'public.get_public_config']);
-    expect(granted('service_role')).toEqual(['public.service_complete_test_user', 'public.wallet_settle_round']);
+    expect(granted('service_role')).toEqual([
+      'public.service_complete_test_user', 'public.service_weather_begin', 'public.service_weather_finish',
+      'public.service_weather_peek', 'public.wallet_settle_round',
+    ]);
     expect(granted('authenticated')).toEqual([
       'private.is_admin', 'private.is_approved',
-      'public.accept_terms', 'public.admin_adjust_balance', 'public.admin_list_users', 'public.admin_reconcile', 'public.admin_set_status',
-      'public.admin_set_test', 'public.check_username', 'public.claim_daily_bonus', 'public.get_club_receipt',
-      'public.get_leaderboard', 'public.get_me', 'public.get_public_config', 'public.request_deposit', 'public.withdraw',
+      'public.accept_terms', 'public.admin_adjust_balance', 'public.admin_list_deposits', 'public.admin_list_users',
+      'public.admin_reconcile', 'public.admin_review_deposit', 'public.admin_set_status', 'public.admin_set_test', 'public.check_username', 'public.claim_daily_bonus', 'public.get_club_receipt',
+      'public.get_leaderboard', 'public.get_me', 'public.get_public_config', 'public.get_satellite', 'public.request_deposit', 'public.withdraw',
     ]);
   });
 
