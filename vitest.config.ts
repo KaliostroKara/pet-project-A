@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [react()],
   test: {
-    include: ['tests/unit/**/*.test.{ts,tsx}'],
+    include: ['tests/{unit,engine}/**/*.test.{ts,tsx}'],
     environment: 'jsdom',
     env: {
       VITE_SUPABASE_URL: 'http://supabase.test',
