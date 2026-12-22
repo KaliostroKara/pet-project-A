@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { slotConfig, windowOf, type SlotForce, type SlotRoundOutcome } from '../../../supabase/functions/_shared/engine/index.ts';
+import { Backdrop } from '../../components/Backdrop.tsx';
 import { BalanceLine } from '../../components/BalanceLine.tsx';
 import { CommandStatus } from '../../components/CommandStatus.tsx';
 import { useMascot } from '../../components/mascot/MascotProvider.tsx';
@@ -77,6 +78,7 @@ function Game({ me, liveBalance, config }: { me: Me; liveBalance: number; config
 
   return (
     <div className="flex flex-col gap-4">
+      <Backdrop tall="bg_slots" />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl">{uk.slotsName}</h1>
         <BalanceLine balance={balance} isTest={me.is_test} />

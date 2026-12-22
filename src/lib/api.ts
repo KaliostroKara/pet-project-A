@@ -77,6 +77,7 @@ function rpc<T>(schema: z.ZodType<T>, name: string, args: object = {}, columns?:
 const functionCodes: Record<string, ErrorCode> = {
   invalid_request: 'invalid_input',
   force_not_allowed: 'not_test_account',
+  weather_unavailable: 'internal',
 };
 
 async function invoke<T>(schema: z.ZodType<T>, name: string, body: object): Promise<T> {
@@ -213,6 +214,22 @@ const LedgerEntry = z.object({
 });
 export type LedgerEntry = z.infer<typeof LedgerEntry>;
 
+const Satellite = z.object({
+  season_id: z.int(), take: Whole, collected: Whole, goal: Whole, launches: Whole, progress_pct: z.int().min(0).max(100),
+});
+export type Satellite = z.infer<typeof Satellite>;
+
+const Deposit = z.object({
+  id: z.uuid(), amount: z.int(), status: z.enum(['pending', 'approved', 'rejected']), comment: z.string().nullable(), created_at: z.string(),
+});
+export type Deposit = z.infer<typeof Deposit>;
+const AdminDeposit = Deposit.extend({ user_id: z.uuid(), username: z.string(), reviewed_at: z.string().nullable() });
+export type AdminDeposit = z.infer<typeof AdminDeposit>;
+
+const Reading = z.object({ temperature: z.number(), code: z.int(), time: z.string(), stale: z.boolean().optional() });
+const Weather = z.object({ here: Reading, villa: Reading });
+export type Weather = z.infer<typeof Weather>;
+
 const Phrase = z.object({
   id: z.uuid(), source_no: z.int().nullable(), mascot: z.enum(['taras', 'major']), situation: z.string(), text: z.string(),
 });
@@ -239,6 +256,11 @@ export const api = {
   getLeaderboard: (limit: number) =>
     rpc(z.array(LeaderRow), 'get_leaderboard', { p_limit: limit },
       'rank,username,net::text,rounds::text,balance,is_me'),
+  getSatellite: () => rpc(Satellite, 'get_satellite'),
+  requestDeposit: (amount: number, requestId: string) =>
+    rpc(nothing, 'request_deposit', { p_amount: amount, p_request_id: requestId }),
+  withdraw: (amount: number, requestId: string) =>
+    rpc(nothing, 'withdraw', { p_amount: amount, p_request_id: requestId }),
   getClubReceipt: (requestId: string, kind: ReceiptKind, resolve: boolean) =>
     rpc(Receipt, 'get_club_receipt', { p_request_id: requestId, p_kind: kind, p_resolve: resolve }),
 
@@ -252,6 +274,12 @@ export const api = {
     rpc(z.object({ balance: z.int() }), 'admin_adjust_balance', {
       p_user: user, p_amount: amount, p_comment: comment, p_request_id: requestId,
     }),
+  adminListDeposits: (status: Deposit['status'] | null) =>
+    rpc(z.array(AdminDeposit), 'admin_list_deposits', { p_status: status }),
+  adminReviewDeposit: (id: string, approve: boolean, comment: string, requestId: string) =>
+    rpc(z.object({ status: Deposit.shape.status }), 'admin_review_deposit', {
+      p_id: id, p_approve: approve, p_request_id: requestId, p_comment: comment || null,
+    }),
 
   play: (request: PlayRequest, requestId: string) => invoke(PlayResponse, 'play', { ...request, requestId }),
   /** Newest rounds of this user. Admins can read every row, so the owner is always named. */
@@ -262,6 +290,10 @@ export const api = {
   getLedger: (userId: string, limit: number) =>
     read(z.array(LedgerEntry), supabase.from('ledger').select('id,type,amount,balance_after,created_at')
       .eq('user_id', userId).order('id', { ascending: false }).limit(limit)),
+  getDeposits: (userId: string) =>
+    read(z.array(Deposit), supabase.from('deposit_requests').select('id,amount,status,comment,created_at')
+      .eq('user_id', userId).order('created_at', { ascending: false }).limit(20)),
+  getWeather: (at: { lat: number; lon: number }) => invoke(Weather, 'weather', at),
   getPhrases: () =>
     read(z.array(Phrase), supabase.from('mascot_phrases').select('id,source_no,mascot,situation,text').eq('active', true)),
 

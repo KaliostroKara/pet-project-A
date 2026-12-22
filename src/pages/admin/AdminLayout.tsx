@@ -11,6 +11,7 @@ export function AdminLayout() {
       <nav className="flex flex-wrap gap-2">
         <NavLink to="/admin/users" className={tab}>{uk.admin.users}</NavLink>
         <NavLink to="/admin/test-accounts" className={tab}>{uk.admin.testAccounts}</NavLink>
+        <NavLink to="/admin/deposits" className={tab}>{uk.admin.deposits}</NavLink>
       </nav>
       <Outlet />
     </div>

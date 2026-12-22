@@ -2,15 +2,19 @@ import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { Layout } from '../components/Layout.tsx';
 import { AcceptTerms } from '../pages/AcceptTerms.tsx';
 import { AdminLayout } from '../pages/admin/AdminLayout.tsx';
+import { Deposits } from '../pages/admin/Deposits.tsx';
 import { TestAccounts } from '../pages/admin/TestAccounts.tsx';
 import { Users } from '../pages/admin/Users.tsx';
+import { Cashier } from '../pages/Cashier.tsx';
 import { Blocked, Pending } from '../pages/GateScreens.tsx';
 import { History } from '../pages/History.tsx';
+import { Leaderboard } from '../pages/Leaderboard.tsx';
 import { LegalPage } from '../pages/LegalPage.tsx';
 import { Lobby } from '../pages/Lobby.tsx';
 import { Login } from '../pages/Login.tsx';
 import { Register } from '../pages/Register.tsx';
 import { Roulette } from '../pages/roulette/Roulette.tsx';
+import { Rules } from '../pages/Rules.tsx';
 import { Slots } from '../pages/slots/Slots.tsx';
 import { AdminOnly, AnonOnly, ApprovedOnly, GateScreen } from './guards.tsx';
 
@@ -37,7 +41,10 @@ export const routes: RouteObject[] = [
           { path: '/', element: <Lobby /> },
           { path: '/slots', element: <Slots /> },
           { path: '/roulette', element: <Roulette /> },
+          { path: '/cashier', element: <Cashier /> },
+          { path: '/leaderboard', element: <Leaderboard /> },
           { path: '/history', element: <History /> },
+          { path: '/rules', element: <Rules /> },
           {
             path: '/admin',
             element: <AdminOnly />,
@@ -48,6 +55,7 @@ export const routes: RouteObject[] = [
                   { index: true, element: <Navigate to="/admin/users" replace /> },
                   { path: 'users', element: <Users /> },
                   { path: 'test-accounts', element: <TestAccounts /> },
+                  { path: 'deposits', element: <Deposits /> },
                 ],
               },
             ],

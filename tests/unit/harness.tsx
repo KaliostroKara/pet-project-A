@@ -99,19 +99,28 @@ export function open(path: string) {
   return userEvent.setup();
 }
 
+// jsdom has no modal dialogs.
+HTMLDialogElement.prototype.showModal = function showModal() { this.open = true; };
+HTMLDialogElement.prototype.close = function close() { this.open = false; };
+
+export const satellite = { season_id: 1, take: 0, collected: 0, goal: 1_000_000, launches: 0, progress_pct: 0 };
+export const reading = (temperature: number, code = 0) => ({ temperature, code, time: '2026-12-25T12:00', cached: false });
+
 beforeEach(() => {
   fake.userId = UID;
   fake.rpc = {};
   fake.calls = [];
   fake.signUp = [];
   fake.tables = {};
-  fake.functions = {};
+  fake.functions = { weather: () => ({ data: { here: reading(-3), villa: reading(19) } }) };
   sessionStorage.clear();
+  localStorage.clear();
   queryClient.clear();
   on('get_public_config', () => ({ data: config }));
   on('get_me', () => ({ data: profile }));
   on('claim_daily_bonus', () => ({ data: { credited: 0, balance: 10_000 } }));
   on('get_leaderboard', () => ({ data: [{ rank: 1, username: 'olena', net: '0', rounds: '0', balance: 10_000, is_me: true }] }));
+  on('get_satellite', () => ({ data: satellite }));
   on('check_username', () => ({ data: 'ok' }));
 });
 afterEach(cleanup);

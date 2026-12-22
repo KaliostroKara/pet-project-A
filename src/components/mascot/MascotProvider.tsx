@@ -46,8 +46,11 @@ export function MascotProvider({ me, children }: { me: Me; children: ReactNode }
   const value = useMemo<MascotApi>(() => {
     const say = async ({ mascot, emotion, situation, values, ...facts }: Line) => {
       const phrases = await queryClient.ensureQueryData({ queryKey: keys.phrases(userId), queryFn: api.getPhrases });
-      const text = picker.pick(phrases, mascot, situation, { ...facts, values: { name: username, ...values } });
-      if (text) setQueue((all) => [...all, { id: nextId.current++, mascot, emotion, text }]);
+      const speakers: Mascot[] = mascot !== 'any' ? [mascot] : Math.random() < 0.5 ? ['taras', 'major'] : ['major', 'taras'];
+      for (const speaker of speakers) {
+        const text = picker.pick(phrases, speaker, situation, { ...facts, values: { name: username, ...values } });
+        if (text) return setQueue((all) => [...all, { id: nextId.current++, mascot: speaker, emotion, text }]);
+      }
     };
     const quietly = (line: Line) => void say(line).catch(() => undefined); // a missing joke never blocks play
     return {

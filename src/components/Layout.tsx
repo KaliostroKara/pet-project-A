@@ -2,9 +2,10 @@ import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router';
 import { useSession } from '../app/session.tsx';
 import { uk } from '../content/uk.ts';
 import { useMe } from '../hooks/queries.ts';
-import { isActiveAdmin } from '../lib/gate.ts';
+import { gateFor, isActiveAdmin } from '../lib/gate.ts';
 import { Button } from './ui/index.tsx';
 
+const sections = ['cashier', 'leaderboard', 'history', 'rules'] as const;
 const footerLink = 'inline-flex min-h-11 items-center px-2 underline underline-offset-4 hover:text-flame';
 
 export function Layout() {
@@ -25,6 +26,15 @@ export function Layout() {
           )}
           {userId && <Button variant="secondary" onClick={() => void signOut()}>{uk.common.signOut}</Button>}
         </div>
+        {me.data && gateFor(me.data) === null && (
+          <nav aria-label={uk.nav.label} className="mx-auto flex max-w-4xl flex-wrap gap-x-4 px-4 pb-1">
+            {sections.map((name) => (
+              <NavLink key={name} to={`/${name}`} className={({ isActive }) => `inline-flex min-h-11 min-w-11 items-center font-heading ${isActive ? 'text-flame' : ''}`}>
+                {uk.nav[name]}
+              </NavLink>
+            ))}
+          </nav>
+        )}
       </header>
       <main className="mx-auto w-full max-w-4xl grow px-4 py-6">
         <Outlet />

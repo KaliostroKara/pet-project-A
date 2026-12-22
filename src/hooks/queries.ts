@@ -10,6 +10,10 @@ export const keys = {
   rounds: (userId: string) => [userId, 'rounds'] as const,
   ledger: (userId: string) => [userId, 'ledger'] as const,
   phrases: (userId: string) => [userId, 'phrases'] as const,
+  satellite: (userId: string) => [userId, 'satellite'] as const,
+  deposits: (userId: string) => [userId, 'deposits'] as const,
+  weather: (userId: string) => [userId, 'weather'] as const,
+  adminDeposits: (userId: string) => [userId, 'admin-deposits'] as const,
   adminUsers: (userId: string) => [userId, 'admin-users'] as const,
   publicConfig: ['public-config'] as const,
 };
@@ -31,4 +35,18 @@ export function usePublicConfig() {
     refetchOnMount: 'always',
     refetchOnWindowFocus: 'always',
   });
+}
+
+/** Every ranked player, best first. The lobby polls it to notice a new leader. */
+export function useLeaderboard(userId: string, pollMs: number | false = false) {
+  return useQuery({
+    queryKey: keys.leaderboard(userId),
+    queryFn: () => api.getLeaderboard(1000),
+    refetchInterval: pollMs,
+    refetchOnMount: 'always',
+  });
+}
+
+export function useDeposits(userId: string) {
+  return useQuery({ queryKey: keys.deposits(userId), queryFn: () => api.getDeposits(userId) });
 }

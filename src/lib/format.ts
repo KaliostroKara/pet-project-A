@@ -30,3 +30,9 @@ export function parseSignedAmount(text: string): number | null {
   const n = Number(normalized);
   return Number.isSafeInteger(n) && n !== 0 ? n : null;
 }
+
+/** Parses a positive whole amount typed by a player. */
+export function parseAmount(text: string): number | null {
+  const n = parseSignedAmount(text.replace(/\s/g, ''));
+  return n !== null && n > 0 ? n : null;
+}

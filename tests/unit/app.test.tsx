@@ -197,5 +197,5 @@ it('settles commands left by a reload before claiming the bonus', async () => {
   expect(await screen.findByText('Дію не виконано')).toBeTruthy();
   const order = fake.calls.map((c) => c.name).filter((n) => n === 'get_club_receipt' || n === 'claim_daily_bonus');
   expect(order).toEqual(['get_club_receipt', 'claim_daily_bonus']);
-  expect(sessionStorage.length).toBe(0);
+  expect(sessionStorage.getItem(`patrioty.pending.${UID}`)).toBeNull();
 });

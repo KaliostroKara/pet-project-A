@@ -1,11 +1,15 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
+import { useMascot } from '../components/mascot/MascotProvider.tsx';
 import { useToast } from '../components/ui/Toast.tsx';
 import { fill, uk } from '../content/uk.ts';
 import { api } from '../lib/api.ts';
 import { formatChips, kyivDate } from '../lib/format.ts';
 import { listPending, resolvePending, wasApplied } from '../lib/pending.ts';
-import { keys } from './queries.ts';
+import { newlyReviewed, reviewedLine } from '../lib/deposits.ts';
+import { bonusLine, firstLoginLine } from '../lib/lobby.ts';
+import { once } from '../lib/once.ts';
+import { keys, useDeposits } from './queries.ts';
 
 interface Startup {
   /** For each recovered command, whether it took effect. */
@@ -40,6 +44,8 @@ async function claimBonus(): Promise<number | null> {
 export function useStartup(userId: string) {
   const queryClient = useQueryClient();
   const toast = useToast();
+  const { say } = useMascot();
+  const deposits = useDeposits(userId).data;
 
   const startup = useQuery({
     queryKey: keys.startup(userId),
@@ -65,8 +71,16 @@ export function useStartup(userId: string) {
     if (!data) return;
     data.recovered.forEach((applied, i) =>
       toast(applied ? uk.lobby.recoveredApplied : uk.command.notApplied, `recovered-${i}`));
-    if (data.credited) toast(fill(uk.lobby.bonusToast, { amount: formatChips(data.credited) }), 'bonus');
-  }, [data, toast]);
+    if (once(localStorage, userId, 'first-login')) say(firstLoginLine);
+    if (data.credited) {
+      toast(fill(uk.lobby.bonusToast, { amount: formatChips(data.credited) }), 'bonus');
+      say(bonusLine(data.credited));
+    }
+  }, [data, toast, say, userId]);
+
+  useEffect(() => {
+    if (deposits) newlyReviewed(userId, deposits).forEach((d) => say(reviewedLine(d)));
+  }, [deposits, say, userId]);
 
   useEffect(() => {
     // The gate may have changed since the page loaded, for example after new terms.

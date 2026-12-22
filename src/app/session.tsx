@@ -1,6 +1,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { useQueryClient } from '@tanstack/react-query';
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react';
+import { endSession } from '../lib/once.ts';
 import { clearAllPending } from '../lib/pending.ts';
 import { supabase } from '../lib/supabase.ts';
 
@@ -30,7 +31,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [queryClient]);
 
   const signOut = async () => {
-    if (current.current) clearAllPending(current.current);
+    if (current.current) {
+      clearAllPending(current.current);
+      endSession(current.current);
+    }
     // A local sign-out also works offline and for an account that no longer exists.
     await supabase.auth.signOut({ scope: 'local' });
   };

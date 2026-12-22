@@ -4,7 +4,8 @@ import type { Emotion, Mascot, PhraseContext } from './phrases.ts';
 
 /** One thing a mascot may say. {name} is added when it is shown. */
 export interface Line extends Omit<PhraseContext, 'values'> {
-  mascot: Mascot;
+  /** `any` picks one of the two at random among those that have a fitting phrase. */
+  mascot: Mascot | 'any';
   emotion: Emotion;
   situation: string;
   values?: Record<string, string>;

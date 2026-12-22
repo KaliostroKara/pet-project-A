@@ -8,7 +8,14 @@ export const uk = {
   deposit: 'Поповнити',
   withdraw: 'Вивести на ЗСУ',
   leaderboard: 'Рейтинг донорів',
+  rankTitle1: 'Головний донор',
+  rankTitleTop3: 'Почесний спонсор супутника',
+  rankTitleMid: 'Мобілізаційний резерв',
+  rankTitleLast: 'Кандидат на бус',
   seasonNet: 'Підсумок сезону',
+  satelliteTitle: 'Збір на супутник',
+  satelliteLaunches: 'Запущено супутників: {count}',
+  satelliteNegative: 'Збір у мінусі. Майор продає дачу',
 
   featureBus: 'Бусифікація',
   featureBlackout: 'Блекаут: працює генератор',
@@ -89,6 +96,62 @@ export const uk = {
     bonusFailed: 'Не вдалося отримати щоденний бонус.',
     games: 'Ігри',
     recoveredApplied: 'Попередню дію виконано',
+  },
+
+  nav: { label: 'Розділи', cashier: 'Каса', leaderboard: 'Рейтинг', history: 'Історія', rules: 'Правила' },
+
+  satellite: {
+    progress: 'Зібрано {collected} з {goal}',
+    failed: 'Стан збору зараз недоступний.',
+  },
+
+  banners: {
+    label: 'Оголошення',
+    previous: 'Попереднє оголошення',
+    next: 'Наступне оголошення',
+    items: [
+      { image: 'banner_satellite', title: 'ЗБІР НА СУПУТНИК', text: 'Ціль: два поверхи, басейн, Марбелья. Зібрано 97%. Звіт — ніколи.' },
+      { image: 'banner_installment', title: 'РОЗСТРОЧКА НА ВІДСТРОЧКУ', text: '0% першого місяця*. *Далі — 40% річних і бус.' },
+      { image: 'banner_course', title: 'КУРС ТАРАСА «ЯК ВИГРАТИ В КАЗИНО»', text: 'Лише $999. Гарантія результату**. **Результат не гарантовано.' },
+      { image: 'banner_bonus', title: 'БОНУС 1000% НА ПЕРШИЙ ДЕПОЗИТ*', text: '*Відіграш ×5000 за 3 хвилини. Діє в дні, яких не існує.' },
+    ],
+  },
+
+  weather: {
+    title: 'Погода',
+    here: 'У вас',
+    kyiv: 'Київ',
+    villa: 'Вілла Майора',
+    loading: 'Дивимося у вікно…',
+    unavailable: 'Погода зараз недоступна.',
+    stale: 'Дані могли застаріти',
+    credit: 'Погода: Open-Meteo',
+    sky: {
+      clear: 'Ясно', cloud: 'Хмарно', fog: 'Туман', rain: 'Дощ', snow: 'Сніг', shower: 'Злива', thunder: 'Гроза', unknown: 'Без уточнень',
+    },
+  },
+
+  cashier: {
+    title: 'Каса',
+    depositHint: 'Від {min} до {max}. Заявку розглядає адмін.',
+    ask: 'Надіслати заявку',
+    asked: 'Заявку надіслано',
+    waiting: 'Попередня заявка ще очікує розгляду.',
+    requests: 'Мої заявки',
+    noRequests: 'Заявок ще не було',
+    withdrawHint: 'Від 1 до {max} клубних фішок',
+    confirmTitle: 'Вивести на ЗСУ?',
+    joke: 'Це жарт. Спишуться лише клубні фішки. Переказу не буде.',
+    debit: 'Спишеться',
+    left: 'Залишиться',
+    confirm: 'Підтвердити списання',
+    withdrawn: 'Списано {amount}',
+    status: { pending: 'Очікує', approved: 'Схвалено', rejected: 'Відхилено' },
+  },
+
+  ranking: {
+    chips: 'Фішок: {amount}',
+    all: 'Увесь рейтинг',
   },
 
   /** Shared by every action whose answer may be lost. */
@@ -184,6 +247,12 @@ export const uk = {
     title: 'Адмінка',
     users: 'Користувачі',
     testAccounts: 'Тестові акаунти',
+    deposits: 'Поповнення',
+    depositsEmpty: 'Заявок немає',
+    reject: 'Відхилити',
+    reviewComment: 'Коментар (необов’язково)',
+    reviewed: { approved: 'Заявку схвалено', rejected: 'Заявку відхилено' },
+    filterRejected: 'Відхилені',
     filterAll: 'Усі',
     filterPending: 'Очікують',
     filterApproved: 'Схвалені',
